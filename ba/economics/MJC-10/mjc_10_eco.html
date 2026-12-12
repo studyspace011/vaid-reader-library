@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>MJC-10: International Economics</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="4334fe9c-656c-8045-94ef-fe4239ba5a88" class="page sans"><header><h1 class="page-title" dir="auto"><strong>MJC-10: International Economics</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="4334fe9c-656c-80e4-ad49-f4e359bee34a" class="" dir="auto">
+</p><hr id="4334fe9c-656c-8050-81af-ce8733b38c4c" dir="auto"/><h3 id="4334fe9c-656c-80f4-9261-e1891ce320bb" class="" dir="auto">1.1 अंतर्राष्ट्रीय अर्थशास्त्र: यह आखिर है क्या? (Nature of International Economics)</h3><p id="4334fe9c-656c-80dd-817f-d2f562b04b0e" class="" dir="auto">देखो भाई, अगर हम सिर्फ़ अपने देश (India) के बारे में बात करें—कि यहाँ गेहूँ कितना हुआ, महंगाई क्या है, या RBI ने ब्याज दर क्या रखी—तो उसे <strong>घरेलू अर्थशास्त्र (Domestic Economics)</strong> कहते हैं।</p><p id="4334fe9c-656c-8010-8b5b-fa2120eb019c" class="" dir="auto">लेकिन जैसे ही हमारी बात चीन, अमेरिका या रूस जैसे देशों से जुड़ती है, तब खेल बदल जाता है। इसे ही <strong>अंतर्राष्ट्रीय अर्थशास्त्र (International Economics)</strong> कहते हैं।</p><p id="4334fe9c-656c-8046-98d9-d30761e644e1" class="" dir="auto"><strong>इसकी &quot;प्रकृति&quot; (Nature) को तीन बातों से समझो:</strong></p><ol type="1" id="4334fe9c-656c-8063-a6a8-e7c319aec06a" class="numbered-list" start="1" dir="auto"><li><strong>सीमाओं के पार का खेल:</strong> यह उस स्टडी को कहते हैं जहाँ सामान, पैसा और सर्विसेज एक देश की बॉर्डर लाइन क्रॉस करके दूसरे देश में जाती हैं।</li></ol><ol type="1" id="4334fe9c-656c-80e6-af40-df25bc19c823" class="numbered-list" start="2" dir="auto"><li><strong>दो तरफ़ा असर:</strong> अगर अमेरिका में डॉलर का रेट गिरता है, तो भारत में पेट्रोल के दाम क्यों बढ़ते हैं? यह सब इसी सब्जेक्ट में आता है। यह बताता है कि एक देश की समस्या कैसे दूसरे देश की समस्या बन जाती है।</li></ol><ol type="1" id="4334fe9c-656c-80bc-b310-eba731420492" class="numbered-list" start="3" dir="auto"><li><strong>नीतियों का टकराव:</strong> हर देश अपनी मर्ज़ी से टैक्स लगा सकता है। जब दो देशों की पॉलिसीज़ आपस में मिलती-जुलती या टकराती हैं, तो इंटरनेशनल इकोनॉमिक्स यह तय करता है कि इसका असर आम आदमी पर क्या पड़ेगा।</li></ol><blockquote id="4334fe9c-656c-806d-b904-dc45077bd746" class="" dir="auto"><strong>सरल उदाहरण:</strong> मान लो तुम्हारे घर में बिजली चली गई। अब तुमने पड़ोसी के घर से जनरेटर का कनेक्शन लिया। अब तुम्हारा खर्चा, पड़ोसी का रेट और दोनों के बीच का रिश्ता—यही &quot;इंटरनेशनल इकोनॉमिक्स&quot; है।</blockquote><hr id="4334fe9c-656c-80e2-b4cd-f799e48ecc4a" dir="auto"/><h3 id="4334fe9c-656c-803b-83f7-f9cd7fb2cb00" class="" dir="auto">इसका &quot;क्षेत्र&quot; (Scope) कहाँ-कहाँ तक फैला है?</h3><p id="4334fe9c-656c-8044-b739-da8eac201ea7" class="" dir="auto">इस सब्जेक्ट का दायरा बहुत बड़ा है, लेकिन हम इसे 4 मुख्य हिस्सों में बाँट सकते हैं ताकि दिमाग में बैठ जाए:</p><h4 id="4334fe9c-656c-803b-bba3-dcd863323667" class="" dir="auto">1. व्यापार का सिद्धांत (Theory of International Trade)</h4><p id="4334fe9c-656c-8043-b4e2-ecbe0044bf43" class="" dir="auto">यह सबसे बेसिक पार्ट है। इसमें हम सवाल पूछते हैं:</p><ul id="4334fe9c-656c-8060-9df0-c852ece3be48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">देश व्यापार क्यों करते हैं?</li></ul><ul id="4334fe9c-656c-8016-9498-f311e8a2f928" class="bulleted-list" dir="auto"><li style="list-style-type:disc">कौन सा देश किस चीज़ का एक्सपोर्ट करेगा?</li></ul><ul id="4334fe9c-656c-803f-bb61-f62b1a6c67ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">व्यापार से देश अमीर बनता है या गरीब?<br/><em>(इसे हम आगे Unit 2 में डिटेल में पढ़ेंगे)</em></li></ul><h4 id="4334fe9c-656c-8073-bbf0-e4d6e7433d8b" class="" dir="auto">2. व्यापार नीति (Trade Policy)</h4><p id="4334fe9c-656c-8009-a55e-c9be546cbbc5" class="" dir="auto">यह गवर्नमेंट का &quot;एक्शन मोड&quot; है। गवर्नमेंट तय करती है कि:</p><ul id="4334fe9c-656c-8083-b427-f29effb1932c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">बाहर से आने वाले सामान पर कितना टैक्स (Tariff) लगाना है।</li></ul><ul id="4334fe9c-656c-8040-aa1d-e0fdf3cfe7ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">किन चीज़ों को आने से रोकना है (Quotas)।</li></ul><ul id="4334fe9c-656c-80c9-bfbb-f2051588089b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अपने देश के बिज़नेस को कैसे बचाना है।</li></ul><h4 id="4334fe9c-656c-8026-8565-c9ef855dd818" class="" dir="auto">3. भुगतान संतुलन (Balance of Payments - BoP)</h4><p id="4334fe9c-656c-80ee-8221-f2487dfce1de" class="" dir="auto">यह देश का &quot;पासबुक&quot; (Passbook) है।</p><ul id="4334fe9c-656c-80a0-be28-d33341befeae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">देश ने दुनिया से कितना पैसा कमाया?</li></ul><ul id="4334fe9c-656c-8002-8bab-e76884ca8919" class="bulleted-list" dir="auto"><li style="list-style-type:disc">दुनिया को कितना पैसा दिया?</li></ul><ul id="4334fe9c-656c-8066-9bc0-f222815b2d93" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अंत में खाते में बचत हुई या घाटा?</li></ul><h4 id="4334fe9c-656c-80ae-8163-e1bd3aebb21f" class="" dir="auto">4. विनिमय दर (Exchange Rate)</h4><p id="4334fe9c-656c-8017-8d1b-fc9ae4ba94b6" class="" dir="auto">यह वह रेट है जिस पर एक करेंसी दूसरी करेंसी में बदलती है।</p><ul id="4334fe9c-656c-80a2-bdb4-d2325acb385b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">1 डॉलर = 83 रुपये क्यों है?</li></ul><ul id="4334fe9c-656c-800b-9fe8-eff8678cc7e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">यह रेट ऊपर-नीचे क्यों होता है?</li></ul><ul id="4334fe9c-656c-8019-986d-ed6ff842ea1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">इसका असर हमारी जेब पर कैसे पड़ता है?</li></ul><hr id="4334fe9c-656c-8034-a6d7-d3a23e893f3a" dir="auto"/><h3 id="4334fe9c-656c-80c6-9293-dc944a4b8f2b" class="" dir="auto">व्यापार अधिशेष और घाटा (Trade Surplus &amp; Deficit) – आसान भाषा में</h3><p id="4334fe9c-656c-80ae-bdd1-dbb09a581e9d" class="" dir="auto">इसे समझने के लिए एक दुकानदार की तरह सोचो।</p><p id="4334fe9c-656c-8085-b727-e7bfdc79db8e" class="" dir="auto"><strong>1. व्यापार अधिशेष (Trade Surplus):</strong><br/>मान लो तुम्हारी दुकान में आज 10,000 रुपये की सेल हुई (Export) और तुमने सिर्फ़ 6,000 रुपये का नया माल खरीदा (Import)।</p><ul id="4334fe9c-656c-803e-a548-c504a6a87b52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">हिसाब: 10,000 - 6,000 = <strong>+4,000 रुपये</strong>।</li></ul><ul id="4334fe9c-656c-80c0-ad03-d7c301a39059" class="bulleted-list" dir="auto"><li style="list-style-type:disc">यह पॉजिटिव बैलेंस है। देश के पास विदेशी करेंसी (Foreign Exchange) जमा हो रही है। इसे <strong>Surplus</strong> कहते हैं। चीन और जर्मनी जैसे देशों में अक्सर ऐसा ही होता है।</li></ul><p id="4334fe9c-656c-80da-8646-f2603ef1fc8b" class="" dir="auto"><strong>2. व्यापार घाटा (Trade Deficit):</strong><br/>अब मान लो तुमने 10,000 रुपये का माल बेचा, लेकिन नया माल लाने के लिए 15,000 रुपये खर्च कर दिए।</p><ul id="4334fe9c-656c-8001-b99d-c67686c5e674" class="bulleted-list" dir="auto"><li style="list-style-type:disc">हिसाब: 10,000 - 15,000 = <strong>-5,000 रुपये</strong>।</li></ul><ul id="4334fe9c-656c-8051-8181-c1e5420c4786" class="bulleted-list" dir="auto"><li style="list-style-type:disc">यह नेगेटिव बैलेंस है। देश को बाहर से कर्ज़ लेना पड़ सकता है या अपने रिज़र्व खर्च करने पड़ते हैं। अमेरिका और भारत जैसे देशों में अक्सर ट्रेड डेफिसिट देखने को मिलता है क्योंकि वे ज़रूरत से ज़्यादा इम्पोर्ट करते हैं।</li></ul><figure id="4334fe9c-656c-800c-9741-cfca09c344ff" class="image" data-notion-image="image.png" dir="ltr"><a href="image.png"><img style="width:2720px" src="image.png"/></a></figure><hr id="4334fe9c-656c-801f-8467-fe044f4efb6c" dir="auto"/><h3 id="4334fe9c-656c-80fe-964d-e2a744dcc711" class="" dir="auto">व्यापार का आर्थिक आधार (Economic Basis of Trade)</h3><p id="4334fe9c-656c-80a2-a360-e247f24c6a62" class="" dir="auto">सवाल यह है कि आखिर देश एक-दूसरे पर निर्भर क्यों होते हैं? क्यों भारत सब कुछ खुद नहीं बना लेता? इसके पीछे 3 बहुत ही लॉजिकल कारण हैं:</p><p id="4334fe9c-656c-800a-9618-de7c7398675c" class="" dir="auto"><strong>1. संसाधनों की कमी (Unequal Distribution of Resources):</strong><br/>कुदरत ने हर जगह एक जैसा वितरण नहीं किया है।</p><ul id="4334fe9c-656c-806d-b427-cc5a6a9948b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">मध्य पूर्व (Middle East) में तेल है, इसलिए वो ऑयल बेचते हैं।</li></ul><ul id="4334fe9c-656c-8003-871c-f2852767f58e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">भारत में उपजाऊ मिट्टी और धूप है, इसलिए हम कपड़ा और मसाले उगाते हैं।</li></ul><ul id="4334fe9c-656c-804f-96f9-d0d4b2816f6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">जापान के पास टेक्नोलॉजी है लेकिन संसाधन कम हैं, इसलिए वो हाई-टेक गाड़ियाँ बनाते हैं।</li></ul><p id="4334fe9c-656c-8007-be25-e736ccb3b95b" class="" dir="auto"><strong>2. लागत में फायदा (Cost Advantage):</strong><br/>कुछ चीज़ें एक देश में बनाना सस्ता पड़ता है।</p><ul id="4334fe9c-656c-80a6-8658-c2167d1c60fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">उदाहरण: भारत में लेबर (मज़दूर) सस्ते हैं, इसलिए यहाँ कपड़े या आईटी सर्विसेज बनाना सस्ता है। अगर अमेरिका यही काम करेगा तो उसे 10 गुना ज़्यादा खर्च आएगा। इसलिए अमेरिका भारत से ये चीज़ें खरीदना पसंद करता है।</li></ul><p id="4334fe9c-656c-808e-88b4-f8ca1124b4fa" class="" dir="auto"><strong>3. पसंद और विविधता (Taste and Variety):</strong><br/>इंसान की फितरत है कि उसे नई चीज़ें पसंद हैं।</p><ul id="4334fe9c-656c-80c8-8d51-e263c92516e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">भले ही भारत में चाय होती है, लेकिन लोग कॉफी भी पीना चाहते हैं जो कोलंबिया या ब्राज़ील से आती है।</li></ul><ul id="4334fe9c-656c-808b-bc78-ddf3ccec5627" class="bulleted-list" dir="auto"><li style="list-style-type:disc">भले ही भारत में गाड़ियाँ बनती हैं, लेकिन लोग लग्ज़री कार्स के लिए जर्मनी या जापान की ओर देखते हैं।</li></ul><blockquote id="4334fe9c-656c-80da-ba5e-fa19bd747d83" class="" dir="auto"><strong>टीचर की टिप:</strong> इसे ऐसे याद रखो—&quot;<strong>नहीं है, सस्ता नहीं पड़ता, या दिल नहीं भरता</strong>।&quot; इन तीनों वजहों से ही दुनिया में व्यापार चलता है।</blockquote><hr id="4334fe9c-656c-80c7-8068-c9b2512944dd" dir="auto"/><hr id="4334fe9c-656c-80ab-a1e7-fbf68ffbfee7" dir="auto"/><h3 id="4334fe9c-656c-80e6-951f-d2766be67941" class="" dir="auto">1.2 व्यापार की शर्तें (Terms of Trade - ToT)</h3><p id="4334fe9c-656c-8036-ae30-de5fdf65e925" class="" dir="auto">सीधी बात: <strong>Terms of Trade (ToT)</strong> बताता है कि तुम्हारे एक्सपोर्ट किए हुए सामान के बदले तुम्हें इम्पोर्ट करने वाले सामान का कितना मात्रा मिल रही है।</p><p id="4334fe9c-656c-802f-819f-d9e6f6a4c145" class="" dir="auto">इसे एक <strong>Ratio (अनुपात)</strong> की तरह सोचो:</p><ul id="4334fe9c-656c-800c-89e4-f4f601ba718d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर तुम 1 किलो चावल देकर 2 लीटर तेल ले पा रहे हो, तो तुम्हारी Terms of Trade अच्छी है।</li></ul><ul id="4334fe9c-656c-80fe-a4bd-f9a1d666e90b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर तुम्हें 1 किलो चावल देने के बाद सिर्फ़ आधा लीटर तेल मिल रहा है, तो तुम्हारी Terms of Trade खराब हो गई है।</li></ul><p id="4334fe9c-656c-8048-96ac-ed940833cdef" class="" dir="auto"><strong>फॉर्मूला (Formula):</strong></p><figure id="4334fe9c-656c-80c1-8bfd-ea9f86f42115" class="equation" data-notion-equation="\text{Terms of Trade} = \left( \frac{\text{Export Price Index}}{\text{Import Price Index}} \right) \times 100" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Terms of Trade</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Import Price Index</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Export Price Index</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span></span></div></figure><blockquote id="4334fe9c-656c-80ca-ae88-f72bd556041d" class="" dir="auto"><strong>आसान भाषा में:</strong> जब तुम्हारे एक्सपोर्ट की कीमतें इम्पोर्ट की कीमतों से तेज़ी से बढ़ती हैं, तो ToT सुधरता है। इसका मतलब है कि तुम्हें अपने सामान के बदले दुनिया से ज़्यादा चीज़ें वापस मिल रही हैं।</blockquote><figure id="4334fe9c-656c-8043-af68-f4698734337b" class="image" data-notion-image="image%201.png" dir="ltr"><a href="image%201.png"><img style="width:2336px" src="image%201.png"/></a></figure><hr id="4334fe9c-656c-8008-aaad-f3c05fac5747" dir="auto"/><h3 id="4334fe9c-656c-80e1-84e2-f136ebe1cef9" class="" dir="auto">व्यापार से लाभ (Gains from Trade)</h3><p id="4334fe9c-656c-80c9-b65d-e8429275949a" class="" dir="auto">जब दो देश व्यापार करते हैं, तो दोनों को फायदा क्यों होता है? इसे <strong>Gains from Trade</strong> कहते हैं। यह फायदा दो तरह का होता है:</p><h4 id="4334fe9c-656c-8044-b3b2-d19fbd1fc88c" class="" dir="auto">1. उपभोग में वृद्धि (Gain in Consumption)</h4><p id="4334fe9c-656c-805f-9cc9-d794165452ae" class="" dir="auto">व्यापार की वजह से लोगों को ऐसे सामान मिल जाते हैं जो उनके देश में या तो नहीं बनते या बहुत महंगे होते हैं।</p><ul id="4334fe9c-656c-8073-bb54-de8e674a5b99" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>उदाहरण:</em> भारत में केला सस्ता है, लेकिन सेब ठंडे इलाकों में ही उगता है। व्यापार की वजह से हिमाचल का सेब केरल में और केरल का केला पंजाब में सस्ते दामों पर मिल जाता है।</li></ul><h4 id="4334fe9c-656c-809d-af90-e74325fc0925" class="" dir="auto">2. उत्पादन में विशेषज्ञता (Specialization in Production)</h4><p id="4334fe9c-656c-8054-b292-d8b36a811f66" class="" dir="auto">जब देश सिर्फ़ उन चीज़ों पर फोकस करते हैं जो वे सबसे अच्छे और सस्ते दामों पर बना सकते हैं, तो उनकी प्रोडक्टिविटी बढ़ जाती है।</p><ul id="4334fe9c-656c-803c-b3e6-cf729e52de09" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>उदाहरण:</em> अगर भारत सिर्फ़ IT सर्विसेज और कपड़े बनाने पर ध्यान दे और अमेरिका सिर्फ़ एयरक्राफ्ट और सॉफ्टवेयर पर, तो दोनों देशों की कुल पैदावार (Total Output) बढ़ जाएगी।</li></ul><hr id="4334fe9c-656c-802c-8272-f26fb4a677a9" dir="auto"/><h3 id="4334fe9c-656c-80f8-95d6-e830e74cb79d" class="" dir="auto">Terms of Trade कैसे सुधरते या बिगड़ते हैं?</h3><ol type="1" id="4334fe9c-656c-8001-a6fe-d6363c473f57" class="numbered-list" start="1" dir="auto"><li><strong>मांग में बदलाव:</strong> अगर दुनिया में भारतीय चाय की मांग अचानक बढ़ जाए, तो उसकी कीमत बढ़ेगी। इससे भारत की ToT सुधर जाएगी क्योंकि अब हम कम चाय बेचकर ज़्यादा तेल या मशीनें खरीद सकेंगे।</li></ol><ol type="1" id="4334fe9c-656c-80d0-8ee9-e484887f0510" class="numbered-list" start="2" dir="auto"><li><strong>मुद्रास्फीति (Inflation):</strong> अगर हमारे देश में महंगाई दूसरे देशों से ज़्यादा तेज़ी से बढ़े, तो हमारा सामान बाहर महंगा हो जाएगा। लोग उसे कम खरीदेंगे और हमारी ToT खराब हो जाएगी।</li></ol><ol type="1" id="4334fe9c-656c-8033-a75e-ff7a7c96a84b" class="numbered-list" start="3" dir="auto"><li><strong>टेक्नोलॉजी:</strong> अगर हमारी टेक्नोलॉजी सुधर जाए और हम सस्ता सामान बनाएं, तो हमारा एक्सपोर्ट बढ़ेगा और ToT पर असर पड़ेगा।</li></ol><blockquote id="4334fe9c-656c-807d-9a01-c989d950ef5e" class="" dir="auto"><strong>टीचर की टिप:</strong> Terms of Trade को &quot;Exchange Rate&quot; के साथ कन्फ्यूज मत करना। Exchange Rate बताता है कि 1 डॉलर के कितने रुपये मिलेंगे, जबकि Terms of Trade बताता है कि 1 ट्रक चावल के बदले कितने बैरल ऑयल मिलेंगे।</blockquote><hr id="4334fe9c-656c-8006-bebf-e29c9477ab90" dir="auto"/><h3 id="4334fe9c-656c-80a5-ae9f-ceb54541ed0b" class="" dir="auto">क्या व्यापार से हमेशा फायदा ही होता है?</h3><p id="4334fe9c-656c-8032-b61d-f3148e751fe9" class="" dir="auto">ज़्यादातर मामलों में हाँ, लेकिन कभी-कभी <strong>&quot;Immiserising Growth&quot;</strong> (कंगाल करने वाली संवृद्धि) जैसी स्थिति भी आ सकती है (इसे हम Unit 2 में पढ़ेंगे), जहाँ बहुत ज़्यादा एक्सपोर्ट की वजह से कीमतें इतनी गिर जाती हैं कि देश को नुकसान होने लगता है। लेकिन सामान्य तौर पर, व्यापार से दोनों देशों के लोगों की लाइफस्टाइल बेहतर होती है।</p><hr id="4334fe9c-656c-80f7-8723-d582a3367aa9" dir="auto"/><hr id="4334fe9c-656c-802c-93cb-e14ce8fd3f07" dir="auto"/><h3 id="4334fe9c-656c-806a-836e-cb082c61976a" class="" dir="auto">1.3 व्यापार नीति के उपकरण (Instruments of Trade Policy)</h3><p id="4334fe9c-656c-8054-bfa9-e2432b8b757f" class="" dir="auto">सरल शब्दों में, जब गवर्नमेंट चाहती है कि बाहर से आने वाले सामान पर कंट्रोल रहे या अपने देश के प्रोडक्ट्स को बढ़ावा मिले, तो वो कुछ खास टूल्स का इस्तेमाल करती है। इन्हें हम दो भागों में बाँट सकते हैं:</p><ol type="1" id="4334fe9c-656c-8036-9816-d89c74419a4f" class="numbered-list" start="1" dir="auto"><li><strong>मात्रात्मक बाधाएं (Quantitative Barriers):</strong> इसमें सीधे तौर पर सामान की <em>क्वांटिटी</em> (मात्रा) पर रोक लगाई जाती है।</li></ol><ol type="1" id="4334fe9c-656c-80c6-85a5-db1410144c3d" class="numbered-list" start="2" dir="auto"><li><strong>गुणात्मक बाधाएं (Qualitative Barriers):</strong> इसमें सामान की <em>कीमत</em> या <em>क्वालिटी</em> के जरिए व्यापार को प्रभावित किया जाता है।</li></ol><p id="4334fe9c-656c-80b3-ac70-e233fa7447d2" class="" dir="auto">आइए इनके मुख्य टूल्स को एक-एक करके देखते हैं:</p><h4 id="4334fe9c-656c-80e8-a87f-d04b1ed1a7e1" class="" dir="auto">1. प्रशुल्क या टैरिफ (Tariffs)</h4><p id="4334fe9c-656c-8077-a867-dbb4b1cb3416" class="" dir="auto">यह सबसे कॉमन टूल है। टैरिफ दरअसल एक <strong>Tax (कर)</strong> होता है जो बाहर से आने वाले सामान (Imports) पर लगाया जाता है।</p><ul id="4334fe9c-656c-80bf-b715-c9721c2a180b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>क्यों लगाया जाता है?</strong> ताकि विदेशी सामान महंगा हो जाए और लोग सस्ता स्थानीय (Local) सामान खरीदें।</li></ul><ul id="4334fe9c-656c-805f-89f4-d33867124cda" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>उदाहरण:</strong> अगर बाहर से आने वाली गाड़ी की कीमत 10 लाख है और गवर्नमेंट उस पर 50% टैरिफ लगा दे, तो वह गाड़ी 15 लाख की हो जाएगी। अब लोग सोचेंगे कि क्यों न 12 लाख वाली भारतीय गाड़ी ही ले ली जाए?</li></ul><figure id="4334fe9c-656c-80a2-927e-f74f4f6142ef" class="image" data-notion-image="image%202.png" dir="ltr"><a href="image%202.png"><img style="width:2720px" src="image%202.png"/></a></figure><h4 id="4334fe9c-656c-80e8-819e-eafa77794995" class="" dir="auto">2. सब्सिडी (Subsidies)</h4><p id="4334fe9c-656c-8074-acf7-ca24056269ec" class="" dir="auto">यह टैरिफ के बिल्कुल उल्टा है। इसमें गवर्नमेंट अपने देश के प्रोड्यूसर्स या एक्सपोर्टर्स को <strong>पैसे देती है</strong> या टैक्स में छूट देती है।</p><ul id="4334fe9c-656c-80f1-b1ad-cc7580b41819" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>क्यों दी जाती है?</strong> ताकि अपना सामान सस्ता बने और विदेशी मार्केट में आसानी से बिक सके।</li></ul><ul id="4334fe9c-656c-80df-813a-d537ff288414" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>उदाहरण:</strong> किसानों को खाद या बीज पर सब्सिडी मिलना। इससे गेहूँ सस्ता बनता है और हम उसे दूसरे देशों में कम दामों पर बेच पाते हैं।</li></ul><h4 id="4334fe9c-656c-8057-a0ad-e9dc1855cca9" class="" dir="auto">3. कोटा (Quotas)</h4><p id="4334fe9c-656c-80b2-9356-fe46858077d9" class="" dir="auto">कोटा एक <strong>सीधी रोक (Direct Limit)</strong> है। गवर्नमेंट तय कर देती है कि इस साल बाहर से सिर्फ़ इतनी ही मात्रा में सामान आएगा।</p><ul id="4334fe9c-656c-80eb-91d4-e64d1e7c3304" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>क्यों लगाया जाता है?</strong> ताकि बाहर का सामान मार्केट में हावी न हो जाए और लोकल बिज़नेस सुरक्षित रहे।</li></ul><ul id="4334fe9c-656c-80bf-bcba-db7bdcb69a82" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>उदाहरण:</strong> गवर्नमेंट कह सकती है कि इस साल सिर्फ़ 10,000 टन चीनी ही इम्पोर्ट की जा सकती है। उसके बाद चाहे दुनिया में चीनी कितनी भी सस्ती क्यों न हो, उसे भारत नहीं लाया जा सकता।</li></ul><figure id="4334fe9c-656c-803c-9435-cfdf2b544aa1" class="image" data-notion-image="image%203.png" dir="ltr"><a href="image%203.png"><img style="width:2720px" src="image%203.png"/></a></figure><h4 id="4334fe9c-656c-8057-85d2-ee7a51f7cc5e" class="" dir="auto">4. अन्य बाधाएं (Other Barriers)</h4><ul id="4334fe9c-656c-80bf-b962-eee8d66d526c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>लाइसेंसिंग (Licensing):</strong> बिज़नेस को इम्पोर्ट करने के लिए पहले गवर्नमेंट से परमिशन लेनी पड़ती है।</li></ul><ul id="4334fe9c-656c-80d8-85ba-e99a06f59d8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>स्वैच्छिक निर्यात प्रतिबंध (Voluntary Export Restraints):</strong> कभी-कभी एक देश दूसरे देश के दबाव में आकर खुद ही अपने एक्सपोर्ट कम कर लेता है ताकि व्यापार युद्ध (Trade War) न हो।</li></ul><hr id="4334fe9c-656c-800b-a65c-d0793e16918d" dir="auto"/><h3 id="4334fe9c-656c-80f0-9adc-f9d960b6c477" class="" dir="auto">अंतर्राष्ट्रीय व्यापार पर प्रभाव (Impact on International Trade)</h3><p id="4334fe9c-656c-809b-967f-c3c77100819f" class="" dir="auto">इन उपकरणों का इस्तेमाल करने से क्या होता है?</p><ol type="1" id="4334fe9c-656c-8032-8fc2-f914d322e2f1" class="numbered-list" start="1" dir="auto"><li><strong>कीमतें बढ़ती हैं:</strong> टैरिफ लगने से आम आदमी को महंगा सामान खरीदना पड़ता है।</li></ol><ol type="1" id="4334fe9c-656c-807b-9885-fb072f69a567" class="numbered-list" start="2" dir="auto"><li><strong>चुनाव कम होता है:</strong> कोटा लगने से मार्केट में विदेशी ब्रांड्स की कमी हो जाती है।</li></ol><ol type="1" id="4334fe9c-656c-8047-8633-ee74e3691b48" class="numbered-list" start="3" dir="auto"><li><strong>लोकल इंडस्ट्री को बढ़ावा:</strong> शुरुआत में अपने देश के बिज़नेस को सुरक्षा मिलती है।</li></ol><ol type="1" id="4334fe9c-656c-80a8-84fb-f5e53fc10046" class="numbered-list" start="4" dir="auto"><li><strong>व्यापार युद्ध (Trade Wars):</strong> अगर एक देश टैरिफ लगाए और दूसरा देश जवाबी कार्रवाई करे, तो दोनों देशों का व्यापार ठंडा पड़ सकता है।</li></ol><blockquote id="4334fe9c-656c-8017-a1b5-ec99c3f7a834" class="" dir="auto"><strong>टीचर की टिप:</strong> इसे ऐसे याद रखो—&quot;<strong>टैरिफ महंगा करता है, सब्सिडी सस्ता करती है, और कोटा रास्ता रोकता है।</strong>&quot;</blockquote><hr id="4334fe9c-656c-80e8-8a9a-e7aa3661a449" dir="auto"/><h3 id="4334fe9c-656c-80d2-8176-cd7781a5377f" class="" dir="auto">📖 Unit 2: अंतर्राष्ट्रीय व्यापार के सिद्धांत (Theories of International Trade) - एक नज़र में</h3><p id="4334fe9c-656c-806b-8810-f7a114b8a5d9" class="" dir="auto">पहले लोग सोचते थे कि व्यापार इसलिए होता है क्योंकि एक देश के पास सोना है और दूसरे के पास नहीं। लेकिन बाद में इकोनॉमिस्ट्स ने बताया कि व्यापार <strong>&quot;लागत&quot; (Cost)</strong> और <strong>&quot;संसाधनों&quot; (Resources)</strong> के आधार पर होता है।</p><p id="4334fe9c-656c-80b5-993d-c17fabf47695" class="" dir="auto">इस यूनिट में हम तीन बड़े नामों को पढ़ेंगे:</p><ol type="1" id="4334fe9c-656c-80c9-82fb-d96d1832bf84" class="numbered-list" start="1" dir="auto"><li><strong>क्लासिकल थ्योरी (Classical Theory):</strong> एडम स्मिथ और डेविड रिकार्डो ने बताया कि कैसे &quot;कुशलता&quot; (Efficiency) से फायदा होता है।</li></ol><ol type="1" id="4334fe9c-656c-8007-abdd-e6f01f5114c2" class="numbered-list" start="2" dir="auto"><li><strong>नियो-क्लासिकल मॉडल (Neo-Classical Model):</strong> हेक्शर-ओहलिन ने बताया कि देश के पास जो संसाधन (जैसे ज़मीन, लेबर, मशीन) ज़्यादा हैं, वो उसी चीज़ का एक्सपोर्ट करेंगे।</li></ol><ol type="1" id="4334fe9c-656c-80e5-98f0-c3230d998675" class="numbered-list" start="3" dir="auto"><li><strong>आधुनिक विरोधाभास (Modern Paradox):</strong> लियोन्टीफ ने पाया कि असलियत थ्योरी से थोड़ी अलग चलती है।</li></ol><hr id="4334fe9c-656c-80f9-b103-fb51ce0a9994" dir="auto"/><h3 id="4334fe9c-656c-80f9-b495-e3b3b4cd1182" class="" dir="auto">2.1 शास्त्रीय व्यापार सिद्धांत (Classical Theories of Trade)</h3><p id="4334fe9c-656c-806c-90fa-f1d8e8d42d38" class="" dir="auto">इसमें दो मुख्य कॉन्सेप्ट्स हैं जिन्हें तुम्हें रट्टा मारने की बजाय लॉजिक से समझना है:</p><h4 id="4334fe9c-656c-8069-8375-e49560dfcb10" class="" dir="auto">1. निरपेक्ष लाभ का सिद्धांत (Theory of Absolute Advantage) - एडम स्मिथ (Adam Smith)</h4><p id="4334fe9c-656c-800f-ade9-df8d04c52838" class="" dir="auto">एडम स्मिथ का कहना था कि अगर कोई देश किसी चीज़ को दूसरे देश की तुलना में <strong>कम लागत (Less Cost)</strong> या <strong>कम समय</strong> में बना सकता है, तो उसे उसका &quot;Absolute Advantage&quot; है।</p><ul id="4334fe9c-656c-804a-b271-ed26e6b998aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>लॉजिक:</strong> हर देश को सिर्फ़ वही चीज़ बनानी चाहिए जिसमें वह सबसे माहिर है और बाकी चीज़ें दूसरों से खरीद लेनी चाहिए।</li></ul><ul id="4334fe9c-656c-803f-a24f-e89f05c19432" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>उदाहरण:</strong> मान लो भारत 1 घंटे में 10 कमीज़ बना सकता है और अमेरिका 1 घंटे में सिर्फ़ 2 कमीज़। तो भारत को कमीज़ बनानी चाहिए और अमेरिका को कुछ ऐसा बनाना चाहिए जिसमें वह भारत से बेहतर है (जैसे सॉफ्टवेयर)।</li></ul><blockquote id="4334fe9c-656c-8098-a2e3-f1316e940648" class="" dir="auto"><strong>सरल भाषा में:</strong> &quot;जो काम तुम सबसे तेज़ और सस्ता कर सकते हो, वही करो। बाकी काम दूसरों को करने दो।&quot;</blockquote><figure id="4334fe9c-656c-80be-8456-f53029d6855a" class="image" data-notion-image="image%204.png" dir="ltr"><a href="image%204.png"><img style="width:2720px" src="image%204.png"/></a></figure><hr id="4334fe9c-656c-80d7-a44c-fb067fc88334" dir="auto"/><h4 id="4334fe9c-656c-80d7-b243-fac204c452b8" class="" dir="auto">2. तुलनात्मक लाभ का सिद्धांत (Theory of Comparative Advantage) - डेविड रिकार्डो (David Ricardo)</h4><p id="4334fe9c-656c-806c-ad56-c55de1e79d01" class="" dir="auto">रिकार्डो ने एडम स्मिथ की थ्योरी को आगे बढ़ाया। उनका सवाल था: <em>&quot;अगर एक देश हर चीज़ में दूसरे देश से बेहतर है, तो भी क्या व्यापार होगा?&quot;</em></p><p id="4334fe9c-656c-80b8-a67e-f896cf370340" class="" dir="auto">उनका जवाब था: <strong>हाँ!</strong> क्योंकि महत्वपूर्ण यह नहीं है कि तुम कितने अच्छे हो, बल्कि यह है कि तुम्हारा <strong>&quot;अवसर लागत&quot; (Opportunity Cost)</strong> कितना कम है।</p><ul id="4334fe9c-656c-8077-8efc-e4d46e3ab2a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>अवसर लागत (Opportunity Cost) क्या है?</strong> यह वह चीज़ है जिसे तुम्हे छोड़ना पड़ता है ताकि तुम कोई दूसरा काम कर सको।</li></ul><ul id="4334fe9c-656c-80b4-8745-c4231f5e0647" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>लॉजिक:</strong> देश को उस चीज़ का एक्सपोर्ट करना चाहिए जिसका अवसर लागत सबसे कम है, भले ही उसमें उसका Absolute Advantage न हो।</li></ul><p id="4334fe9c-656c-80e0-a9df-d1c34dd53616" class="" dir="auto"><strong>उदाहरण से समझो:</strong><br/>मान लो एक डॉक्टर और एक नर्स दोनों टाइपिंग और इंजेक्शन लगा सकते हैं।</p><ul id="4334fe9c-656c-801e-9f3d-c6bb882023e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">डॉक्टर टाइपिंग में नर्स से बेहतर है, और इंजेक्शन लगाने में भी बेहतर है।</li></ul><ul id="4334fe9c-656c-8032-838d-c1e6571b3310" class="bulleted-list" dir="auto"><li style="list-style-type:disc">लेकिन अगर डॉक्टर टाइपिंग में समय बिताएगा, तो वह मरीजों को देखने का जो पैसा कमा सकता था, वो गँवा देगा (High Opportunity Cost)।</li></ul><ul id="4334fe9c-656c-80bd-a4da-e3ab1801ff07" class="bulleted-list" dir="auto"><li style="list-style-type:disc">इसलिए डॉक्टर को सिर्फ़ मरीज देखने चाहिए (जिसमें उसका Comparative Advantage है) और टाइपिंग नर्स को करनी चाहिए।</li></ul><figure id="4334fe9c-656c-80aa-b27b-dc1bb9eace8f" class="image" data-notion-image="image%205.png" dir="ltr"><a href="image%205.png"><img style="width:2720px" src="image%205.png"/></a></figure><hr id="4334fe9c-656c-8092-8091-d808c9535677" dir="auto"/><h4 id="4334fe9c-656c-809b-a82f-e62d89553cba" class="" dir="auto">3. अवसर लागत सिद्धांत (Opportunity Cost Theory)</h4><p id="4334fe9c-656c-805e-aa18-f8c63e31f672" class="" dir="auto">यह रिकार्डो की थ्योरी का ही गणितीय रूप है। इसे <strong>Gottfried Haberler</strong> ने आगे बढ़ाया।</p><ul id="4334fe9c-656c-8027-968e-cce8280b1117" class="bulleted-list" dir="auto"><li style="list-style-type:disc">इसका मतलब है कि किसी एक वस्तु का उत्पादन बढ़ाने के लिए दूसरी वस्तु के उत्पादन को कितना कम करना पड़ता है।</li></ul><ul id="4334fe9c-656c-809c-b394-e3b22f67ad9b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">व्यापार तभी फायदेमंद है जब दोनों देश अपनी-अपनी &quot;सस्ती पड़ने वाली&quot; चीज़ों (Low Opportunity Cost goods) का व्यापार करें।</li></ul><blockquote id="4334fe9c-656c-800e-94e9-ff8740a863c7" class="" dir="auto"><strong>टीचर की टिप:</strong> एग्जाम में अगर &quot;Comparative Advantage&quot; पूछा जाए, तो हमेशा &quot;Opportunity Cost&quot; शब्द का ज़िक्र ज़रूर करना। यही इस थ्योरी की जान है।</blockquote><hr id="4334fe9c-656c-80bc-be48-d3ff08d2cda5" dir="auto"/><hr id="4334fe9c-656c-8043-8452-e78dba4eb339" dir="auto"/><h3 id="4334fe9c-656c-800d-94f7-c5104e04e8d0" class="" dir="auto">2.2 नियो-क्लासिकल और आधुनिक व्यापार मॉडल (Neo-Classical and Modern Trade Models)</h3><h4 id="4334fe9c-656c-8093-b60b-f4f90eeae399" class="" dir="auto">1. हेक्शर-ओहलिन मॉडल (Heckscher-Ohlin Model - H-O Model)</h4><p id="4334fe9c-656c-8073-b072-d5580c962a68" class="" dir="auto">इसे <strong>Factor Endowment Theory</strong> भी कहते हैं। इसका सीधा मतलब है: <strong>&quot;देश के पास जो चीज़ ज़्यादा है, वो उसी का एक्सपोर्ट करेगा।&quot;</strong></p><ul id="4334fe9c-656c-80e6-9e11-d7a12c4c7e43" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>मुख्य तर्क:</strong> हर देश के पास कुछ &quot;फैक्टर्स ऑफ प्रोडक्शन&quot; (जैसे ज़मीन, लेबर, कैपिटल/मशीनें) होते हैं।</li></ul><ul id="4334fe9c-656c-8046-91bd-f5e2aa416bb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>लॉजिक:</strong><ul id="4334fe9c-656c-80dd-8a3e-e4a23c723187" class="bulleted-list" dir="auto"><li style="list-style-type:circle">अगर किसी देश में <strong>लेबर (मज़दूर)</strong> बहुत ज़्यादा है और सस्ती है (जैसे भारत या बांग्लादेश), तो वह <strong>लेबर-इंटेंसिव</strong> चीज़ें (जैसे कपड़े, जूते, हस्तशिल्प) बनाएगा और एक्सपोर्ट करेगा।</li></ul><ul id="4334fe9c-656c-8091-8995-ee162267ea88" class="bulleted-list" dir="auto"><li style="list-style-type:circle">अगर किसी देश में <strong>कैपिटल (पूंजी/मशीनें)</strong> ज़्यादा हैं (जैसे अमेरिका या जर्मनी), तो वह <strong>कैपिटल-इंटेंसिव</strong> चीज़ें (जैसे गाड़ियाँ, एयरक्राफ्ट, रोबोट) बनाएगा और एक्सपोर्ट करेगा।</li></ul></li></ul><blockquote id="4334fe9c-656c-806e-9db6-eb32fd3e0ee3" class="" dir="auto"><strong>सरल उदाहरण:</strong> भारत में लोग ज़्यादा हैं, इसलिए यहाँ कपड़ा मिल चलाना सस्ता पड़ता है। जापान में लोग कम हैं लेकिन टेक्नोलॉजी ज़्यादा है, इसलिए वहाँ रोबोट बनाना सस्ता पड़ता है।</blockquote><figure id="4334fe9c-656c-80a2-8799-d7f23e531cf6" class="image" data-notion-image="image%206.png" dir="ltr"><a href="image%206.png"><img style="width:2720px" src="image%206.png"/></a></figure><hr id="4334fe9c-656c-80d5-9615-c412bab07088" dir="auto"/><h4 id="4334fe9c-656c-8001-9d8b-db6d24d2d968" class="" dir="auto">2. लियोन्टीफ का विरोधाभास (Leontief&#x27;s Paradox)</h4><p id="4334fe9c-656c-8009-9b1b-deb9b79918b4" class="" dir="auto">यह टॉपिक थोड़ा इंटरेस्टिंग है क्योंकि यह H-O मॉडल को चैलेंज करता है।</p><ul id="4334fe9c-656c-80e3-b5e6-fef0a894d82a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>क्या हुआ था?</strong> एक इकोनॉमिस्ट <strong>Wassily Leontief</strong> ने अमेरिका के डेटा की जाँच की। H-O मॉडल के अनुसार, अमेरिका (जो कैपिटल से भरपूर है) को कैपिटल-इंटेंसिव चीज़ें एक्सपोर्ट करनी चाहिए थीं।</li></ul><ul id="4334fe9c-656c-805c-b5dd-dfbcdfce3d42" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>सच्चाई क्या निकली?</strong> लेओन्टीफ ने पाया कि अमेरिका असल में <strong>लेबर-इंटेंसिव</strong> चीज़ें एक्सपोर्ट कर रहा था और कैपिटल-इंटेंसिव चीज़ें इम्पोर्ट कर रहा था!</li></ul><ul id="4334fe9c-656c-8036-8b03-f498fa7f89b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>यह एक पैराडॉक्स (विरोधाभास) क्यों है?</strong> क्योंकि यह उस समय की सबसे मान्य थ्योरी (H-O Model) के बिल्कुल उल्टा था।</li></ul><p id="4334fe9c-656c-8063-b735-c6dbf01eeaf9" class="" dir="auto"><strong>इसके पीछे के कारण:</strong></p><ol type="1" id="4334fe9c-656c-8026-a051-f5acb0960578" class="numbered-list" start="1" dir="auto"><li>अमेरिकी लेबर बहुत स्किल्ड (Highly Skilled) थी, जिसे &quot;ह्यूमन कैपिटल&quot; कहा गया।</li></ol><ol type="1" id="4334fe9c-656c-801c-9449-f3d0f3cbe007" class="numbered-list" start="2" dir="auto"><li>सिर्फ़ मशीनें ही कैपिटल नहीं होतीं, लोगों की शिक्षा और हुनर भी कैपिटल है।</li></ol><figure id="4334fe9c-656c-80f9-ac71-ed256f9aba91" class="image" data-notion-image="image%207.png" dir="ltr"><a href="image%207.png"><img style="width:2720px" src="image%207.png"/></a></figure><hr id="4334fe9c-656c-8081-9f75-f40c0aa7a857" dir="auto"/><h3 id="4334fe9c-656c-802b-b418-da40a1ea3f36" class="" dir="auto">Summary for Exam:</h3><ul id="4334fe9c-656c-80e2-b7cf-cc2b3a0b0d60" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>H-O Model:</strong> देश वही बेचता है जिसका संसाधन उसके पास ज़्यादा है।</li></ul><ul id="4334fe9c-656c-8044-bf63-f702129ba622" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Leontief Paradox:</strong> अमेरिका ने थ्योरी को गलत साबित किया क्योंकि उसकी लेबर बहुत हाई-स्किल्ड थी।</li></ul><hr id="4334fe9c-656c-809d-876f-cfe5741f21c3" dir="auto"/><hr id="4334fe9c-656c-8053-a397-e82f078f0f96" dir="auto"/><h3 id="4334fe9c-656c-8082-ba9b-c83b3c5e48a6" class="" dir="auto">2.3 संवृद्धि और व्यापार की गतिशीलता (Growth and Trade Dynamics)</h3><p id="4334fe9c-656c-80b6-8188-ff605f9909ca" class="" dir="auto">आम तौर पर हम सोचते हैं कि अगर देश की ग्रोथ (Growth) होगी, तो व्यापार भी बढ़ेगा और देश अमीर बनेगा। लेकिन इकोनॉमिक्स में कभी-कभी उल्टा भी होता है। आइए दो मुख्य कॉन्सेप्ट्स को डिटेल में देखते हैं:</p><h4 id="4334fe9c-656c-8090-9108-ff659dbde310" class="" dir="auto">1. कंगाल करने वाली संवृद्धि (Immiserising Growth)</h4><p id="4334fe9c-656c-8032-8606-e843b78f5f0e" class="" dir="auto">यह नाम सुनकर ही लगता है कि कुछ गड़बड़ है। इसे <strong>Jagdish Bhagwati</strong> ने पॉपुलर किया था।</p><ul id="4334fe9c-656c-8023-81d1-f790407ff518" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>कॉन्सेप्ट:</strong> यह वह स्थिति है जब एक देश की इकोनॉमी ग्रो करती है (प्रोडक्शन बढ़ता है), लेकिन व्यापार की शर्तें (Terms of Trade) इतनी खराब हो जाती हैं कि देश असल में पहले से ज़्यादा गरीब महसूस करता है।</li></ul><ul id="4334fe9c-656c-8067-855b-dc6a975de3c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ऐसा क्यों होता है?</strong><ol type="1" id="4334fe9c-656c-805f-8693-f7536bc8beea" class="numbered-list" start="1" dir="auto"><li>मान लो भारत चाय का प्रोडक्शन दोगुना कर देता है।</li></ol><ol type="1" id="4334fe9c-656c-80da-bfed-c0b771afad63" class="numbered-list" start="2" dir="auto"><li>मार्केट में चाय की सप्लाई बहुत ज़्यादा हो जाती है।</li></ol><ol type="1" id="4334fe9c-656c-80ef-b364-fffe53d0b680" class="numbered-list" start="3" dir="auto"><li>सप्लाई ज़्यादा होने से चाय की कीमत दुनिया भर में गिर जाती है।</li></ol><ol type="1" id="4334fe9c-656c-80c8-976a-f3702d48ff22" class="numbered-list" start="4" dir="auto"><li>अब भारत को चाय बेचकर जो पैसा मिल रहा है, वह पहले वाले प्रोडक्शन से भी कम है।</li></ol></li></ul><ul id="4334fe9c-656c-8070-a340-cd09d516181c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>शर्तें:</strong> यह तभी होता है जब:<ul id="4334fe9c-656c-8021-9e56-f931f087972c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">देश उस चीज़ का एक्सपोर्ट कर रहा हो जिसकी मांग (Demand) बहुत कम लचीली (Inelastic) हो।</li></ul><ul id="4334fe9c-656c-8082-a6f3-ee79cbe92b99" class="bulleted-list" dir="auto"><li style="list-style-type:circle">देश उस वैश्विक बाजार में बहुत बड़ा खिलाड़ी हो।</li></ul></li></ul><blockquote id="4334fe9c-656c-80a4-a6d6-ea55e1721431" class="" dir="auto"><strong>टीचर की टिप:</strong> इसे ऐसे याद रखो—&quot;<strong>ज्यादा बेचने की हड़बड़ी में कीमत इतनी गिर गई कि मुनाफा घाटे में बदल गया।</strong>&quot;</blockquote><figure id="4334fe9c-656c-8037-a926-fe6d1ff43871" class="image" data-notion-image="image%208.png" dir="ltr"><a href="image%208.png"><img style="width:2720px" src="image%208.png"/></a></figure><hr id="4334fe9c-656c-808e-95ce-c95e70c43c12" dir="auto"/><h4 id="4334fe9c-656c-8006-9d1a-cc127837886c" class="" dir="auto">2. हस्तांतरण समस्या (The Transfer Problem)</h4><p id="4334fe9c-656c-8071-a8b5-c485fff54190" class="" dir="auto">यह कॉन्सेप्ट पहली बार <strong>John Maynard Keynes</strong> और <strong>Bertil Ohlin</strong> के बीच बहस के दौरान सामने आया था।</p><ul id="4334fe9c-656c-8052-a4be-cacd76ada318" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>कॉन्सेप्ट:</strong> जब एक देश दूसरे देश को भारी मात्रा में पैसा ट्रांसफर करता है (जैसे युद्ध के बाद क्षतिपूर्ति/Reparations या विदेशी सहायता), तो क्या उस देश की करेंसी और व्यापार संतुलन (BoP) पर असर पड़ेगा?</li></ul><ul id="4334fe9c-656c-80ee-8c9a-e321f9a86b10" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>मुख्य तर्क:</strong><ul id="4334fe9c-656c-8023-86ee-f11637fd31d7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Keynes का कहना था:</strong> पैसा देने वाले देश (Payer) की करेंसी की वैल्यू गिर जाएगी क्योंकि उसे अपनी करेंसी बेचकर दूसरे देश की करेंसी खरीदनी पड़ेगी।</li></ul><ul id="4334fe9c-656c-80f8-ac27-daf38cc37beb" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Ohlin का कहना था:</strong> अगर दोनों देशों की खर्च करने की आदतें (Spending habits) एक जैसी हैं, तो करेंसी रेट पर ज्यादा असर नहीं पड़ेगा।</li></ul></li></ul><ul id="4334fe9c-656c-8092-a5f9-e165b2bc560c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>निष्कर्ष:</strong> आधुनिक इकोनॉमिक्स में यह माना जाता है कि बड़े ट्रांसफर से देश की <strong>Terms of Trade</strong> बदल सकती हैं। अगर payer country अपना खर्चा कम कर दे, तो उसके इम्पोर्ट कम होंगे और उसकी करेंसी मजबूत हो सकती है।</li></ul><blockquote id="4334fe9c-656c-808c-ad83-ec76e12fa4ac" class="" dir="auto"><strong>उदाहरण:</strong> जैसे अगर भारत अमेरिका को अरबों डॉलर की हेल्प भेजे, तो भारत में रुपये की डिमांड कम हो सकती है और डॉलर की डिमांड बढ़ सकती है, जिससे रुपये का रेट गिर सकता है।</blockquote><figure id="4334fe9c-656c-80ac-9e13-da185210fe43" class="image" data-notion-image="image%209.png" dir="ltr"><a href="image%209.png"><img style="width:2720px" src="image%209.png"/></a></figure><hr id="4334fe9c-656c-80a0-ada1-fae878288364" dir="auto"/><h3 id="4334fe9c-656c-80fb-bea3-c9de4bdade1a" class="" dir="auto">🎯 Exam Focus Point:</h3><p id="4334fe9c-656c-809b-bae7-efd98f0c3bdd" class="" dir="auto">अगर एग्जाम में <strong>&quot;Effects of Economic Growth on Trade&quot;</strong> पूछा जाए, तो तुम्हें ये दोनों पॉइंट्स ज़रूर लिखने हैं:</p><ol type="1" id="4334fe9c-656c-8073-a86c-eca3e82cfb25" class="numbered-list" start="1" dir="auto"><li>ग्रोथ हमेशा अच्छी नहीं होती अगर वह <strong>Immiserising Growth</strong> बन जाए।</li></ol><ol type="1" id="4334fe9c-656c-804c-837f-f9d51f6d744e" class="numbered-list" start="2" dir="auto"><li>बड़े फाइनेंशियल ट्रांसफर से <strong>Balance of Payments</strong> और <strong>Exchange Rates</strong> प्रभावित होते हैं।</li></ol><hr id="4334fe9c-656c-8021-a916-da4383a12b1f" dir="auto"/><h3 id="4334fe9c-656c-80a8-ba8d-d4c9a004fbca" class="" dir="auto">📖 Unit 3: विनिमय दर और भुगतान संतुलन (Exchange Rate and BoP) - एक नज़र में</h3><p id="4334fe9c-656c-80c7-b459-fa56c1b6e50f" class="" dir="auto">इस यूनिट में हम दो बड़े सवालों के जवाब ढूंढेंगे:</p><ol type="1" id="4334fe9c-656c-8079-8468-d61ec17c8f55" class="numbered-list" start="1" dir="auto"><li><strong>विनिमय दर (Exchange Rate):</strong> 1 डॉलर = 83 रुपये क्यों है? यह रेट कौन तय करता है?</li></ol><ol type="1" id="4334fe9c-656c-807a-835b-cf848658bb9d" class="numbered-list" start="2" dir="auto"><li><strong>भुगतान संतुलन (Balance of Payments - BoP):</strong> देश के पास आया कितना पैसा और गया कितना? क्या हमारा खाता बैलेंस है या घाटे में?</li></ol><hr id="4334fe9c-656c-80bc-b55a-cf2d0e2d5d66" dir="auto"/><h3 id="4334fe9c-656c-80bf-9621-f9b6943f1ca9" class="" dir="auto">3.1 विनिमय दर व्यवस्था और निर्धारण (Exchange Rate Regimes and Determination)</h3><h4 id="4334fe9c-656c-80ad-bf05-c02fcb5e78ce" class="" dir="auto">1. विनिमय दर क्या है? (Concept of Exchange Rate)</h4><p id="4334fe9c-656c-80f7-99c7-d3ab5df112af" class="" dir="auto">सरल शब्दों में, विनिमय दर वह &quot;कीमत&quot; है जिस पर एक देश की करेंसी दूसरे देश की करेंसी में बदली जाती है।</p><ul id="4334fe9c-656c-8013-a487-c9db0203eee0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">जैसे तुम मार्केट में 1 किलो आलू के लिए ₹20 देते हो, वैसे ही अंतर्राष्ट्रीय बाजार में 1 डॉलर खरीदने के लिए तुम्हें ₹83 देने पड़ते हैं।</li></ul><h4 id="4334fe9c-656c-8020-b6c7-d108d9d5da21" class="" dir="auto">2. विनिमय दर के प्रकार (Types of Exchange Rate)</h4><p id="4334fe9c-656c-80aa-ae44-c3ae8f1393d4" class="" dir="auto">मुख्य रूप से दो तरह की व्यवस्थाएं होती हैं:</p><p id="4334fe9c-656c-800d-bc6c-d23f75e7c7d4" class="" dir="auto"><strong>A. स्थिर विनिमय दर (Fixed Exchange Rate):</strong></p><ul id="4334fe9c-656c-8071-ab4d-ea81353eb7f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">इसमें गवर्नमेंट या RBI तय करती है कि 1 डॉलर = ₹50 ही रहेगा, चाहे मार्केट में कुछ भी हो जाए।</li></ul><ul id="4334fe9c-656c-8080-8549-fb569180a78b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>फायदा:</strong> बिज़नेस वाले को पता होता है कि भविष्य में रेट नहीं बदलेगा, इसलिए वो प्लानिंग आसानी से कर पाता है।</li></ul><ul id="4334fe9c-656c-8060-b1c4-ee3d246190c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>नुकसान:</strong> अगर देश के पास विदेशी करेंसी (Reserves) कम हो गई, तो गवर्नमेंट इस रेट को बनाए रखने में फेल हो सकती है।</li></ul><p id="4334fe9c-656c-8044-834d-f3f4ec9caf73" class="" dir="auto"><strong>B. लोचशील विनिमय दर (Flexible/Float Exchange Rate):</strong></p><ul id="4334fe9c-656c-80a7-b001-ef2b9dd3b09c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">इसमें रेट की तय करने वाली कोई गवर्नमेंट नहीं होती। यह <strong>मांग (Demand)</strong> और <strong>आपूर्ति (Supply)</strong> के आधार पर हर सेकंड बदलता रहता है।</li></ul><ul id="4334fe9c-656c-805c-9a06-e23a97ddcdfa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>फायदा:</strong> यह अपने आप एडजस्ट हो जाता है। अगर डॉलर महंगा होगा, तो लोग कम खरीदेंगे और रेट फिर सामान्य हो जाएगा।</li></ul><ul id="4334fe9c-656c-8084-a481-d0b89ad41b8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>नुकसान:</strong> इसमें बहुत उतार-चढ़ाव (Volatility) होता है, जिससे इम्पोर्टर्स को नुकसान हो सकता है।</li></ul><blockquote id="4334fe9c-656c-8089-8cb0-ce455ba38c97" class="" dir="auto"><strong>टीचर की टिप:</strong> भारत अभी <strong>&quot;Managed Float&quot;</strong> सिस्टम पर चलता है। मतलब रेट मार्केट तय करता है, लेकिन अगर रेट बहुत ज्यादा हिले, तो RBI बीच में आकर उसे संभाल लेती है।</blockquote><figure id="4334fe9c-656c-800a-8bbd-e7efd52eeddd" class="image" data-notion-image="image%2010.png" dir="ltr"><a href="image%2010.png"><img style="width:2720px" src="image%2010.png"/></a></figure><hr id="4334fe9c-656c-80f8-a0d3-c3b69ef3b5f6" dir="auto"/><h4 id="4334fe9c-656c-803f-b99e-d209697ca99d" class="" dir="auto">3. विनिमय दर निर्धारण के सिद्धांत (Theories of Exchange Rate Determination)</h4><p id="4334fe9c-656c-80ad-a02d-f5543339ffc1" class="" dir="auto">विनिमय दर ऊपर-नीचे क्यों होता है? इसके पीछे तीन मुख्य थ्योरीज हैं:</p><ol type="1" id="4334fe9c-656c-801d-bdc5-c0c0b81966cc" class="numbered-list" start="1" dir="auto"><li><strong>मांग और आपूर्ति सिद्धांत (Demand and Supply Theory):</strong><ul id="4334fe9c-656c-80ab-922c-d99068ace135" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर दुनिया में भारतीय कपड़ों की मांग बढ़ी, तो लोग रुपये खरीदेंगे। रुपये की मांग बढ़ने से उसकी वैल्यू (Rate) बढ़ जाएगी।</li></ul><ul id="4334fe9c-656c-8059-bf11-dc2dc7d87f93" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर भारत से सब तेल इम्पोर्ट कर रहे हैं, तो लोग डॉलर खरीदेंगे। डॉलर की मांग बढ़ने से डॉलर महंगा हो जाएगा।</li></ul></li></ol><ol type="1" id="4334fe9c-656c-80d3-b309-f60dffa55735" class="numbered-list" start="2" dir="auto"><li><strong>खरीदारी शक्ति समता (Purchasing Power Parity - PPP):</strong><ul id="4334fe9c-656c-80be-b2fe-e6e3fd7a2590" class="bulleted-list" dir="auto"><li style="list-style-type:disc">इसका कहना है कि एक ही सामान की कीमत हर देश में लगभग बराबर होनी चाहिए।</li></ul><ul id="4334fe9c-656c-8094-a9c8-fd4192aa4e7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>उदाहरण:</em> अगर भारत में एक बर्गर ₹100 का है और अमेरिका में $2 का, तो एक्सचेंज रेट ₹50 = $1 होना चाहिए। अगर रेट अलग है, तो व्यापार के जरिए वह बराबर हो जाएगा।</li></ul></li></ol><ol type="1" id="4334fe9c-656c-8000-a9c4-f3e99162a103" class="numbered-list" start="3" dir="auto"><li><strong>ब्याज दर समता (Interest Rate Parity):</strong><ul id="4334fe9c-656c-80eb-81fb-c448ea46c7c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">निवेशक हमेशा वहां पैसा लगाते हैं जहाँ ब्याज (Interest) ज्यादा मिल रहा हो।</li></ul><ul id="4334fe9c-656c-809e-b285-d3a91525fc3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर अमेरिका में बैंक 5% ब्याज दे रहा है और भारत में 7%, तो विदेशी निवेशक भारत आएंगे और रुपये खरीदेंगे। इससे रुपये का रेट बढ़ जाएगा।</li></ul></li></ol><figure id="4334fe9c-656c-801b-ad9d-d14a681f0f30" class="image" data-notion-image="image%2011.png" dir="ltr"><a href="image%2011.png"><img style="width:2720px" src="image%2011.png"/></a></figure><hr id="4334fe9c-656c-8090-b2e5-ddf1efe3be70" dir="auto"/><h3 id="4334fe9c-656c-80d9-9484-e1af9884c837" class="" dir="auto">Real Life Example:</h3><p id="4334fe9c-656c-80a6-b79a-d81d53b96ad7" class="" dir="auto">मान लो तुम अमेरिका से एक लैपटॉप इम्पोर्ट करना चाहते हो।</p><ul id="4334fe9c-656c-800f-a034-f521f0a82256" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर आज रेट ₹83 है, तो तुम्हें $1000 के लिए ₹83,000 देने होंगे।</li></ul><ul id="4334fe9c-656c-809a-a747-dc785f6a3e46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर कल रुपया कमजोर होकर ₹85 हो गया, तो तुम्हें वही लैपटॉप ₹85,000 में पड़ेगा।</li></ul><ul id="4334fe9c-656c-8034-ae39-f13bba32fdd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">यही वजह है कि जब रुपया गिरता है, तो पेट्रोल और मोबाइल फोन महंगे हो जाते हैं क्योंकि वे बाहर से आते हैं।</li></ul><hr id="4334fe9c-656c-801e-998e-c6ff9fbf3657" dir="auto"/><hr id="4334fe9c-656c-8041-a97c-f7a7817bfac1" dir="auto"/><h3 id="4334fe9c-656c-8049-90a9-f026497539f0" class="" dir="auto">3.2 विदेशी मुद्रा बाजार और गतिशीलता (Foreign Exchange Market and Dynamics)</h3><h4 id="4334fe9c-656c-8020-a612-fea962ef5fef" class="" dir="auto">1. विदेशी मुद्रा बाजार क्या है? (Market for Foreign Exchange)</h4><p id="4334fe9c-656c-8096-acd9-ef9dbfa4b4bf" class="" dir="auto">यह कोई एक भौतिक बाजार (जैसे सब्जी मंडी) नहीं है जहाँ तुम जाकर खड़े हो जाओ। यह एक <strong>इलेक्ट्रॉनिक नेटवर्क</strong> है जो दुनिया के सभी बड़े बैंकों, कंपनियों और गवर्नमेंट्स को जोड़ता है।</p><ul id="4334fe9c-656c-807a-b8a3-e2e56eb93437" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>कौन खेलता है इसमें?</strong><ol type="1" id="4334fe9c-656c-80e4-aa5a-ea9a3aa85d05" class="numbered-list" start="1" dir="auto"><li><strong>आयातकर्ता/निर्यातकर्ता (Importers/Exporters):</strong> जो सामान खरीदने-बेचने के लिए करेंसी बदलते हैं।</li></ol><ol type="1" id="4334fe9c-656c-80c8-a4d0-c327ae37ec0e" class="numbered-list" start="2" dir="auto"><li><strong>निवेशक (Investors):</strong> जो दूसरे देशों में शेयर या प्रॉपर्टी खरीदना चाहते हैं।</li></ol><ol type="1" id="4334fe9c-656c-804a-9514-f21a3cea6632" class="numbered-list" start="3" dir="auto"><li><strong>केंद्रीय बैंक (Central Banks - like RBI):</strong> जो रुपये की वैल्यू को स्थिर रखने के लिए मार्केट में आते हैं।</li></ol><ol type="1" id="4334fe9c-656c-80ef-8801-d05e52b96a9b" class="numbered-list" start="4" dir="auto"><li><strong>स्पेकुलेटर्स (Speculators):</strong> जो रेट के ऊपर-नीचे होने पर जुआ खेलकर पैसा कमाना चाहते हैं।</li></ol></li></ul><blockquote id="4334fe9c-656c-80dc-b65d-c6db92040763" class="" dir="auto"><strong>टीचर की टिप:</strong> Forex Market दुनिया का सबसे बड़ा फाइनेंशियल मार्केट है। यहाँ स्टॉक मार्केट से भी ज़्यादा पैसा घूमता है।</blockquote><figure id="4334fe9c-656c-802c-a367-e01b9c7881c8" class="image" data-notion-image="image%2012.png" dir="ltr"><a href="image%2012.png"><img style="width:2720px" src="image%2012.png"/></a></figure><hr id="4334fe9c-656c-8064-9c38-c30e92adedd4" dir="auto"/><h4 id="4334fe9c-656c-80ee-b90e-dff56e877900" class="" dir="auto">2. विनिमय दर को प्रभावित करने वाले कारक (Factors Affecting Exchange Rate)</h4><p id="4334fe9c-656c-807d-9f68-c733b2ec7473" class="" dir="auto">डॉलर का रेट आज 83 है और कल 84 क्यों हो गया? इसके पीछे ये 5 मुख्य कारण होते हैं:</p><ol type="1" id="4334fe9c-656c-80b4-aaba-d8a8e6dfdcf3" class="numbered-list" start="1" dir="auto"><li><strong>मुद्रास्फीति (Inflation Rate):</strong><ul id="4334fe9c-656c-8095-955c-c0391fade9f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर भारत में महंगाई अमेरिका से ज़्यादा है, तो भारतीय सामान महंगा हो जाएगा। लोग विदेशी सामान खरीदेंगे, जिससे डॉलर की मांग बढ़ेगी और रुपया कमजोर होगा।</li></ul><ul id="4334fe9c-656c-80fe-bdc7-c2d038fafdc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Rule:</em> <strong>High Inflation = Weak Currency.</strong></li></ul></li></ol><ol type="1" id="4334fe9c-656c-8021-b236-c818bc8e451e" class="numbered-list" start="2" dir="auto"><li><strong>ब्याज दरें (Interest Rates):</strong><ul id="4334fe9c-656c-80c9-9241-d2d90a700fe1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर RBI ब्याज दर बढ़ा दे, तो विदेशी निवेशक भारत में पैसा लगाएंगे क्योंकि उन्हें ज्यादा रिटर्न मिलेगा। वे रुपये खरीदेंगे, जिससे रुपया मजबूत होगा।</li></ul><ul id="4334fe9c-656c-806b-a431-d61bb0a772ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Rule:</em> <strong>High Interest Rate = Strong Currency.</strong></li></ul></li></ol><ol type="1" id="4334fe9c-656c-80f4-8f9a-e6af47140810" class="numbered-list" start="3" dir="auto"><li><strong>राजनीतिक और आर्थिक स्थिरता (Political &amp; Economic Stability):</strong><ul id="4334fe9c-656c-806a-8b20-f91ad4bf8bc6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">निवेशक हमेशा सुरक्षित जगह पसंद करते हैं। अगर देश में अस्थिरता है, तो वे अपना पैसा निकाल लेंगे और करेंसी गिर जाएगी।</li></ul></li></ol><ol type="1" id="4334fe9c-656c-80b1-a8e0-e748c5bafc95" class="numbered-list" start="4" dir="auto"><li><strong>भुगतान संतुलन (Balance of Payments):</strong><ul id="4334fe9c-656c-80c1-a916-d372cfa5030f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर देश ज़्यादा एक्सपोर्ट कर रहा है (Surplus), तो विदेशी करेंसी आएगी और रुपये की वैल्यू बढ़ेगी। अगर इम्पोर्ट ज़्यादा है (Deficit), तो रुपया गिरेगा।</li></ul></li></ol><ol type="1" id="4334fe9c-656c-805e-9eb0-ed283e40a00e" class="numbered-list" start="5" dir="auto"><li><strong>सार्वजनिक ऋण (Public Debt):</strong><ul id="4334fe9c-656c-8061-9b5a-e7c4ed971bf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर देश पर बहुत ज़्यादा कर्ज है, तो निवेशकों को लगता है कि गवर्नमेंट महंगाई छापकर कर्ज उतारेगी। इससे करेंसी की वैल्यू गिरती है।</li></ul></li></ol><figure id="4334fe9c-656c-809c-b242-e27b4c1c080a" class="image" data-notion-image="image%2013.png" dir="ltr"><a href="image%2013.png"><img style="width:2720px" src="image%2013.png"/></a></figure><hr id="4334fe9c-656c-80c2-86b5-f5fcd1a6d68a" dir="auto"/><h4 id="4334fe9c-656c-8015-beef-e05ebe5f784c" class="" dir="auto">3. अर्थव्यवस्था पर विनिमय दर का प्रभाव (Impact of Exchange Rate on Economy)</h4><p id="4334fe9c-656c-807b-91ff-f38016942325" class="" dir="auto">विनिमय दर सिर्फ़ एक नंबर नहीं है, यह हमारी जेब को सीधे प्रभावित करता है:</p><ul id="4334fe9c-656c-80bc-8e01-fdf6f07c046b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>निर्वातक (Exporters) के लिए:</strong> जब रुपया गिरता है (जैसे 80 से 85 हो जाता है), तो एक्सपोर्टर्स को फायदा होता है क्योंकि उन्हें डॉलर बेचकर ज़्यादा रुपये मिलते हैं।</li></ul><ul id="4334fe9c-656c-80c4-8c0d-d171dc67ea75" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>आयातकर्ता (Importers) के लिए:</strong> जब रुपया गिरता है, तो तेल, मशीनें और कच्चा माल महंगा हो जाता है। इससे पूरे देश में महंगाई बढ़ सकती है।</li></ul><ul id="4334fe9c-656c-805a-9404-ef36fadac973" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>विदेशी यात्रा (Travel):</strong> अगर रुपया कमजोर है, तो अमेरिका या यूरोप की ट्रिप बहुत महंगी पड़ेगी।</li></ul><blockquote id="4334fe9c-656c-809d-a323-c20c69788a91" class="" dir="auto"><strong>Real Life Example:</strong> जब 2022 में रुपया 80 के पार गया था, तो पेट्रोल के दाम बढ़ गए थे क्योंकि भारत अपना ज़्यादातर कच्चा तेल (Crude Oil) डॉलर में खरीदता है।</blockquote><hr id="4334fe9c-656c-8021-a165-d54106420aa4" dir="auto"/><hr id="4334fe9c-656c-80a2-a8e3-ff56c3a78bd5" dir="auto"/><h3 id="4334fe9c-656c-8072-8963-e4e8c889e840" class="" dir="auto">3.3 भुगतान संतुलन (Balance of Payments - BoP)</h3><p id="4334fe9c-656c-809b-9ad8-e2b70a999b2a" class="" dir="auto"><strong>BoP क्या है?</strong><br/>BoP एक देश का वह रिकॉर्ड है जो बताता है कि एक निश्चित समय (जैसे 1 साल) में उस देश ने दुनिया के बाकी हिस्सों के साथ कितने पैसे का आदान-प्रदान किया है।</p><ul id="4334fe9c-656c-806a-83cd-f6e0b7864d71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">इसमें सिर्फ़ सामान (Goods) नहीं, बल्कि सर्विसेज, निवेश, और उपहार (Grants) सब कुछ शामिल होता है।</li></ul><blockquote id="4334fe9c-656c-803e-8e22-c8ff26c8abf9" class="" dir="auto"><strong>टीचर की टिप:</strong> BoP हमेशा <strong>बैलेंस</strong> होना चाहिए। मतलब, जो पैसा आया (Credit) और जो पैसा गया (Debit), उनका योग शून्य होना चाहिए। अगर ऐसा नहीं है, तो अकाउंटिंग में गड़बड़ी है या रिज़र्व बैंक ने बीच में आकर उसे एडजस्ट किया है।</blockquote><hr id="4334fe9c-656c-803f-9f47-c9c5accc759e" dir="auto"/><h4 id="4334fe9c-656c-80d5-8f92-ee63e13ab4b3" class="" dir="auto">BoP के मुख्य घटक (Components of BoP)</h4><p id="4334fe9c-656c-80e3-9d40-c5aea2a819b9" class="" dir="auto">BoP को मुख्य रूप से दो बड़े खातों (Accounts) में बाँटा जाता है:</p><h4 id="4334fe9c-656c-80b8-bd91-fdf9e0719c5c" class="" dir="auto">1. चालू खाता (Current Account)</h4><p id="4334fe9c-656c-8047-b5dc-da1312d9bd99" class="" dir="auto">यह खाता देश की <strong>रोज़मर्रा की लेनदेन</strong> को दर्शाता है। यह बताता है कि देश ने आज के लिए क्या खरीदा और क्या बेचा। इसके तीन मुख्य हिस्से हैं:</p><ul id="4334fe9c-656c-804c-84ee-e55df4b31742" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>A. दृश्य व्यापार (Visible Trade / Trade in Goods):</strong><ul id="4334fe9c-656c-80fc-b7bc-fc9fb7d0b1b3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">इसमें भौतिक चीज़ें आती हैं जैसे तेल, सोना, गाड़ियाँ, कपड़े।</li></ul><ul id="4334fe9c-656c-80c9-b507-f804162f761f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>Export:</em> पैसा आएगा (+)</li></ul><ul id="4334fe9c-656c-8089-a648-f9a02fa1c02b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>Import:</em> पैसा जाएगा (-)</li></ul></li></ul><ul id="4334fe9c-656c-805f-b4ef-c80adf999ac1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>B. अदृश्य व्यापार (Invisible Trade / Trade in Services):</strong><ul id="4334fe9c-656c-8089-a0c7-f6ff8c5936f4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">इसमें सर्विसेज आती हैं जैसे IT सॉफ्टवेयर, बैंकिंग, बीमा, टूरिज़्म।</li></ul><ul id="4334fe9c-656c-8053-b36d-cda688ada400" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>उदाहरण:</em> जब कोई विदेशी भारत आकर घूमता है, तो वह यहाँ पैसा खर्च करता है। यह भारत के लिए सर्विस एक्सपोर्ट है।</li></ul></li></ul><ul id="4334fe9c-656c-8080-bba0-fb6a77601197" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>C. हस्तांतरण आय (Unilateral Transfers):</strong><ul id="4334fe9c-656c-8032-ac78-c76e2d7b9d70" class="bulleted-list" dir="auto"><li style="list-style-type:circle">यह वह पैसा है जिसके बदले में कोई सामान या सर्विस नहीं मिलती।</li></ul><ul id="4334fe9c-656c-8089-8f0f-d9d1fba7f72a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>उदाहरण:</em> NRI द्वारा भेजा गया पैसा (Remittances), विदेशी सहायता (Foreign Aid), या उपहार।</li></ul></li></ul><figure id="4334fe9c-656c-8030-ba1f-c6d9ce3da739" class="image" data-notion-image="image%2014.png" dir="ltr"><a href="image%2014.png"><img style="width:2720px" src="image%2014.png"/></a></figure><hr id="4334fe9c-656c-803c-9ab6-ed71d8e37f89" dir="auto"/><h4 id="4334fe9c-656c-8096-8854-fdd09f353399" class="" dir="auto">2. पूंजी खाता (Capital Account)</h4><p id="4334fe9c-656c-8064-a66e-d521c7dcdeb1" class="" dir="auto">यह खाता देश की <strong>संपत्ति और निवेश</strong> से जुड़े लेनदेन को दर्शाता है। यह बताता है कि देश ने अपनी संपत्तियों में क्या बदलाव किए।</p><ul id="4334fe9c-656c-80d4-b7a4-ed4728cec1fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>A. विदेशी निवेश (Foreign Investment):</strong><ul id="4334fe9c-656c-8001-b203-e29e413059de" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>FDI (Foreign Direct Investment):</em> जब कोई विदेशी कंपनी भारत में फैक्ट्री लगाती है।</li></ul><ul id="4334fe9c-656c-8095-8334-f66b595d045c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>FII/FPI (Foreign Institutional Investment):</em> जब विदेशी लोग भारतीय शेयर बाजार में पैसा लगाते हैं।</li></ul></li></ul><ul id="4334fe9c-656c-8059-9dba-f04701b12fc1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>B. उधार (Loans &amp; Borrowings):</strong><ul id="4334fe9c-656c-809b-9cde-f20d451255e7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">विश्व बैंक या IMF से लिया गया कर्ज।</li></ul><ul id="4334fe9c-656c-80e8-9486-cae7ddec9b0b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">भारतीय कंपनियों द्वारा विदेश से लिया गया कर्ज।</li></ul></li></ul><ul id="4334fe9c-656c-80df-83e7-dfd3ba2f23d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>C. बैंकिंग कैपिटल:</strong><ul id="4334fe9c-656c-80fc-8e58-d6375be91179" class="bulleted-list" dir="auto"><li style="list-style-type:circle">विदेशी बैंकों में जमा राशि या NRI डिपॉजिट।</li></ul></li></ul><blockquote id="4334fe9c-656c-8050-8f49-e43f4ab3aa90" class="" dir="auto"><strong>सरल अंतर:</strong><ul id="4334fe9c-656c-8066-a73e-d6871d5c5393" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Current Account:</strong> &quot;आज मैंने क्या खाया और कमाया?&quot; (Income &amp; Spending)</li></ul><ul id="4334fe9c-656c-80d8-8281-ce0205831402" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Capital Account:</strong> &quot;मैंने कौन सी प्रॉपर्टी खरीदी या बेची और किससे कर्ज लिया?&quot; (Assets &amp; Liabilities)</li></ul></blockquote><figure id="4334fe9c-656c-8086-aab4-d1071c480a17" class="image" data-notion-image="image%2015.png" dir="ltr"><a href="image%2015.png"><img style="width:2720px" src="image%2015.png"/></a></figure><hr id="4334fe9c-656c-80fe-8580-c1ea3a69b29a" dir="auto"/><h4 id="4334fe9c-656c-8011-b147-df2bebe11bb5" class="" dir="auto">BoP का महत्व (Why is it important?)</h4><ol type="1" id="4334fe9c-656c-80c1-889a-d83732892f7a" class="numbered-list" start="1" dir="auto"><li><strong>करेंसी की ताकत:</strong> अगर Current Account में घाटा (Deficit) है, तो रुपये पर दबाव पड़ता है और वह कमजोर हो सकता है।</li></ol><ol type="1" id="4334fe9c-656c-80fb-ae66-c1708281ea11" class="numbered-list" start="2" dir="auto"><li><strong>नीति निर्माण:</strong> गवर्नमेंट और RBI यह देखकर तय करती हैं कि टैरिफ बढ़ाने हैं या ब्याज दर बदलनी है।</li></ol><ol type="1" id="4334fe9c-656c-80b8-888d-e54ef6e78cc7" class="numbered-list" start="3" dir="auto"><li><strong>विश्वसनीयता:</strong> एक अच्छा BoP रिकॉर्ड देश को अंतर्राष्ट्रीय बाजार से सस्ते दामों पर कर्ज लेने में मदद करता है।</li></ol><hr id="4334fe9c-656c-80b3-8402-c2a89d968a30" dir="auto"/><h3 id="4334fe9c-656c-80e7-b42b-e16f56f8d3e3" class="" dir="auto">Summary Table for Quick Revision:</h3><table id="4334fe9c-656c-80f7-96d6-c37d21bd4aa3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4334fe9c-656c-8077-9eb2-e0e564e7833c" dir="ltr"><th id="J}vP" class="simple-table-header-color simple-table-header">खाता (Account)</th><th id="_X[P" class="simple-table-header-color simple-table-header">क्या शामिल है? (Includes)</th><th id="|tO@" class="simple-table-header-color simple-table-header">उदाहरण (Example)</th></tr></thead><tbody><tr id="4334fe9c-656c-80f6-8cbb-c48f354b6301" dir="ltr"><td id="J}vP" class=""><strong>Current Account</strong></td><td id="_X[P" class="">वस्तुएं, सेवाएं, हस्तांतरण</td><td id="|tO@" class="">तेल इम्पोर्ट, IT एक्सपोर्ट, NRI रेमिटेंस</td></tr><tr id="4334fe9c-656c-80f9-93cc-f4e18a4853e3" dir="ltr"><td id="J}vP" class=""><strong>Capital Account</strong></td><td id="_X[P" class="">निवेश, कर्ज, संपत्ति</td><td id="|tO@" class="">FDI, विदेशी कर्ज, शेयर बाजार निवेश</td></tr></tbody></table><hr id="4334fe9c-656c-805d-9f9d-c302d4765a64" dir="auto"/><hr id="4334fe9c-656c-800c-90f1-fe2d1295c4c0" dir="auto"/><h3 id="4334fe9c-656c-8024-9429-dbeabf725990" class="" dir="auto">3.4 भुगतान संतुलन का असंतुलन (BoP Disequilibrium)</h3><p id="4334fe9c-656c-80da-b55b-d7b8904e6af6" class="" dir="auto">आदर्श स्थिति में BoP हमेशा बैलेंस होना चाहिए (Credit = Debit)। लेकिन असलियत में ऐसा कभी नहीं होता। जब आने वाले पैसे (Receipts) और जाने वाले पैसे (Payments) बराबर नहीं होते, तो <strong>असंतुलन (Disequilibrium)</strong> होता है।</p><p id="4334fe9c-656c-80a6-8cfa-ff7b6225ad35" class="" dir="auto">यह दो तरह का होता है:</p><ol type="1" id="4334fe9c-656c-806b-aa27-d09bf67831b1" class="numbered-list" start="1" dir="auto"><li><strong>अनुकूल असंतुलन (Favorable/Positive):</strong> ज़्यादा पैसा आया than गया (Surplus)। यह अच्छा है, लेकिन अगर बहुत ज़्यादा हो जाए तो महंगाई बढ़ सकती है।</li></ol><ol type="1" id="4334fe9c-656c-8037-ad26-d1ddd89472ae" class="numbered-list" start="2" dir="auto"><li><strong>प्रतिकूल असंतुलन (Unfavorable/Negative):</strong> ज़्यादा पैसा गया than आया (Deficit)। यह चिंता का विषय है क्योंकि इससे देश के रिज़र्व खत्म होते हैं और करेंसी कमजोर होती है।</li></ol><blockquote id="4334fe9c-656c-8079-8a3f-f6b99bab71de" class="" dir="auto"><strong>टीचर की टिप:</strong> एग्जाम में जब &quot;BoP Disequilibrium&quot; पूछा जाए, तो ज़्यादातर मामलों में &quot;Deficit&quot; (घाटे) पर ही फोकस करना, क्योंकि यही गवर्नमेंट के लिए सबसे बड़ी चुनौती होती है।</blockquote><hr id="4334fe9c-656c-80a3-bdc3-c9bcd73dcb6b" dir="auto"/><h4 id="4334fe9c-656c-80fd-984b-c28f0604e2c7" class="" dir="auto">असंतुलन के कारण (Causes of Disequilibrium)</h4><p id="4334fe9c-656c-8092-9490-db2a426f5eae" class="" dir="auto">देश के BoP में घाटा क्यों आ जाता है? इसके पीछे ये मुख्य वजहें हैं:</p><ol type="1" id="4334fe9c-656c-8075-ae64-de1555e05d78" class="numbered-list" start="1" dir="auto"><li><strong>विकासशील अर्थव्यवस्था (Developmental Expenditure):</strong> भारत जैसे देशों में बुनियादी ढांचा (Roads, Dams) बनाने के लिए मशीनें और टेक्नोलॉजी बाहर से इम्पोर्ट करनी पड़ती है, जिससे पैसा बाहर जाता है।</li></ol><ol type="1" id="4334fe9c-656c-8095-8b7b-f2d1cb3521fc" class="numbered-list" start="2" dir="auto"><li><strong>मुद्रास्फीति (Inflation):</strong> अगर देश में महंगाई ज़्यादा है, तो अपना सामान महंगा हो जाएगा और लोग सस्ता विदेशी सामान खरीदेंगे।</li></ol><ol type="1" id="4334fe9c-656c-8075-8ad4-c915aa02bc22" class="numbered-list" start="3" dir="auto"><li><strong>जनसंख्या वृद्धि (Population Growth):</strong> ज़्यादा लोगों की ज़रूरतें पूरी करने के लिए ज्यादा इम्पोर्ट करना पड़ता है।</li></ol><ol type="1" id="4334fe9c-656c-80d0-8c98-e96b38026007" class="numbered-list" start="4" dir="auto"><li><strong>चक्रवात (Business Cycle):</strong> मंदी (Recession) के समय लोगों की खरीदारी कम हो जाती है, जिससे एक्सपोर्ट गिर सकता है।</li></ol><ol type="1" id="4334fe9c-656c-80e3-ae9f-e8b26cf60a54" class="numbered-list" start="5" dir="auto"><li><strong>राजनीतिक अस्थिरता:</strong> इससे विदेशी निवेशक (Investors) डरकर अपना पैसा निकाल लेते हैं।</li></ol><figure id="4334fe9c-656c-80c4-97d4-fc1f96abae0f" class="image" data-notion-image="image%2016.png" dir="ltr"><a href="image%2016.png"><img style="width:2720px" src="image%2016.png"/></a></figure><hr id="4334fe9c-656c-808d-96c9-fd8bf096200d" dir="auto"/><h4 id="4334fe9c-656c-80dc-8b31-ce07bc50d211" class="" dir="auto">सुधार के तरीके (Methods of Correction)</h4><p id="4334fe9c-656c-8081-8fc1-fdd855859ef4" class="" dir="auto">जब BoP बिगड़ जाता है, तो गवर्नमेंट और RBI उसे ठीक करने के लिए कुछ कदम उठाती हैं। इन्हें हम दो भागों में बाँट सकते हैं:</p><h4 id="4334fe9c-656c-8066-bfb2-e9b89c331e29" class="" dir="auto">A. स्वचालित समायोजन तंत्र (Automatic Adjustment Mechanisms)</h4><p id="4334fe9c-656c-8016-aa08-f9438dd5440e" class="" dir="auto">ये वो तरीके हैं जो बिना गवर्नमेंट की हस्तक्षेप के मार्केट फोर्स द्वारा काम करते हैं (खासकर Flexible Exchange Rate में):</p><ol type="1" id="4334fe9c-656c-80bf-85ad-d9df32c33041" class="numbered-list" start="1" dir="auto"><li><strong>विनिमय दर परिवर्तन (Exchange Rate Variation):</strong><ul id="4334fe9c-656c-80fe-bc44-f2cbd0ba380c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">अगर BoP में घाटा है, तो रुपये की डिमांड कम होगी और उसकी वैल्यू गिरेगी (Depreciation)।</li></ul><ul id="4334fe9c-656c-802e-b645-d78a221a47bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">रुपया गिरने से इम्पोर्ट महंगा हो जाएगा (लोग कम खरीदेंगे) और एक्सपोर्ट सस्ता हो जाएगा (विदेशी ज़्यादा खरीदेंगे)। इससे घाटा धीरे-धीरे ठीक हो जाएगा।</li></ul></li></ol><ol type="1" id="4334fe9c-656c-80ae-abf3-fc8a790aa944" class="numbered-list" start="2" dir="auto"><li><strong>आय और कीमत स्तर (Income and Price Level):</strong><ul id="4334fe9c-656c-8041-af5c-e6d607a03f68" class="bulleted-list" dir="auto"><li style="list-style-type:disc">घाटा होने पर देश में आय कम हो सकती है, जिससे लोगों की खरीदारी कम होगी और इम्पोर्ट घटेंगे।</li></ul></li></ol><h4 id="4334fe9c-656c-80a6-8f06-f27cb536cbd5" class="" dir="auto">B. नीतिगत समायोजन (Policy Measures / Deliberate Actions)</h4><p id="4334fe9c-656c-801b-b531-d9e7efe03950" class="" dir="auto">ये वो कदम हैं जो गवर्नमेंट जानबूझकर उठाती है:</p><ol type="1" id="4334fe9c-656c-8003-8103-f2badc96923e" class="numbered-list" start="1" dir="auto"><li><strong>मुद्रा अवमूल्यन (Devaluation):</strong><ul id="4334fe9c-656c-80b9-8c23-cea4aea05138" class="bulleted-list" dir="auto"><li style="list-style-type:disc">गवर्नमेंट जानबूझकर अपनी करेंसी की वैल्यू कम कर देती है ताकि एक्सपोर्ट बढ़े। (यह Fixed Rate सिस्टम में होता है)।</li></ul></li></ol><ol type="1" id="4334fe9c-656c-80ff-a9ed-f2017d052c08" class="numbered-list" start="2" dir="auto"><li><strong>व्यापार नियंत्रण (Trade Control):</strong><ul id="4334fe9c-656c-80aa-9bf8-d5609f6a7d89" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tariffs/Quotas:</strong> इम्पोर्ट पर टैक्स बढ़ाकर या कोटा लगाकर बाहर का सामान रोका जाता है।</li></ul><ul id="4334fe9c-656c-805f-9592-ce6f8c95ebe2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Export Promotion:</strong> एक्सपोर्टर्स को सब्सिडी दी जाती है ताकि वे ज़्यादा बेचें।</li></ul></li></ol><ol type="1" id="4334fe9c-656c-80f3-930d-c73c0e7916fc" class="numbered-list" start="3" dir="auto"><li><strong>मौद्रिक नीति (Monetary Policy):</strong><ul id="4334fe9c-656c-8075-93d0-cff57cee5677" class="bulleted-list" dir="auto"><li style="list-style-type:disc">RBI ब्याज दरें बढ़ा सकती है ताकि लोग कम खर्च करें और महंगाई कम हो।</li></ul></li></ol><ol type="1" id="4334fe9c-656c-80d6-82b7-c53d9bbcbffa" class="numbered-list" start="4" dir="auto"><li><strong>विदेशी ऋण (Foreign Borrowing):</strong><ul id="4334fe9c-656c-8046-8640-e8cd1ff55ce0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IMF या विश्व बैंक से कर्ज लेकर तुरंत घाटे को पूरा किया जा सकता है (लेकिन यह लंबे समय का समाधान नहीं है)।</li></ul></li></ol><figure id="4334fe9c-656c-8098-86b4-dfc45ec468a0" class="image" data-notion-image="image%2017.png" dir="ltr"><a href="image%2017.png"><img style="width:2720px" src="image%2017.png"/></a></figure><hr id="4334fe9c-656c-80c1-a235-d9fb7b9612db" dir="auto"/><h4 id="4334fe9c-656c-80a2-923b-c46a8522fbcc" class="" dir="auto">आंतरिक और बाह्य संतुलन (Internal and External Balance)</h4><ul id="4334fe9c-656c-8060-b034-fde4fea16a4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>आंतरिक संतुलन (Internal Balance):</strong> देश के अंदर महंगाई स्थिर हो और सभी को रोजगार मिले (Full Employment)।</li></ul><ul id="4334fe9c-656c-80fc-b005-d5344852a124" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>बाह्य संतुलन (External Balance):</strong> BoP में न तो बहुत ज़्यादा सरप्लस हो और न ही बहुत ज़्यादा डेफिसिट।</li></ul><blockquote id="4334fe9c-656c-80e6-b719-c6fcfef1a603" class="" dir="auto"><strong>चुनौती:</strong> कभी-कभी बाह्य संतुलन लाने के लिए (जैसे इम्पोर्ट कम करने के लिए) आंतरिक संतुलन बिगड़ सकता है (जैसे बेरोजगारी बढ़ना)। गवर्नमेंट को दोनों के बीच संतुलन बनाना होता है।</blockquote><hr id="4334fe9c-656c-805c-9d21-dfe3fc1fe7b7" dir="auto"/><hr id="4334fe9c-656c-80d0-9102-fb46875aff99" dir="auto"/><h3 id="4334fe9c-656c-80c7-ab55-dd810e382ceb" class="" dir="auto">3.5 भुगतान संतुलन के प्रति दृष्टिकोण (Approaches to BoP Adjustments)</h3><h4 id="4334fe9c-656c-80ed-ab42-eeb1fd23e815" class="" dir="auto">1. लोच दृष्टिकोण (Elasticity Approach)</h4><p id="4334fe9c-656c-8032-a3d0-fc7c0edbd49a" class="" dir="auto">यह दृष्टिकोण <strong>विनिमय दर (Exchange Rate)</strong> पर फोकस करता है। इसका मानना है कि अगर हम अपनी करेंसी की वैल्यू कम कर दें (Devaluation), तो BoP ठीक हो जाएगा।</p><ul id="4334fe9c-656c-80ee-a173-e094c173f253" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>मुख्य तर्क:</strong> जब रुपया सस्ता होता है, तो विदेशियों के लिए भारतीय सामान सस्ता हो जाता है (एक्सपोर्ट बढ़ता है) और हमारे लिए विदेशी सामान महंगा हो जाता है (इम्पोर्ट घटता है)।</li></ul><ul id="4334fe9c-656c-806f-8d54-defa79a2a7d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>शर्त (Marshall-Lerner Condition):</strong> यह तभी काम करता है जब एक्सपोर्ट और इम्पोर्ट की <strong>मांग लचीली (Elastic)</strong> हो। मतलब, कीमत बदलने पर लोग खरीदारी में भारी बदलाव करें।</li></ul><ul id="4334fe9c-656c-8049-a734-c4a60daca0d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>J-Curve Effect:</strong> शुरुआत में Devaluation से स्थिति बिगड़ सकती है क्योंकि कॉन्ट्रैक्ट पहले से साइन होते हैं, लेकिन बाद में हालात सुधरते हैं।</li></ul><figure id="4334fe9c-656c-806d-99c7-ed5ef60e75c0" class="image" data-notion-image="image%2018.png" dir="ltr"><a href="image%2018.png"><img style="width:2720px" src="image%2018.png"/></a></figure><blockquote id="4334fe9c-656c-8079-854d-d60d0eb166a8" class="" dir="auto"><strong>टीचर की टिप:</strong> इसे ऐसे याद रखो—&quot;<strong>सस्ता करो, बिकवाओ।</strong>&quot; लेकिन ध्यान रहे, अगर दुनिया को तुम्हारे सामान की ज़रूरत ही नहीं है (Inelastic Demand), तो सस्ता करने से भी कोई फायदा नहीं होगा।</blockquote><hr id="4334fe9c-656c-8012-aefd-cccd60febbf4" dir="auto"/><h4 id="4334fe9c-656c-80c6-b253-f7a52f4920da" class="" dir="auto">2. अवशोषण दृष्टिकोण (Absorption Approach)</h4><p id="4334fe9c-656c-8077-b108-f08350e40b8a" class="" dir="auto">इसे <strong>Sidney Alexander</strong> ने दिया था। यह दृष्टिकोण देश की <strong>कुल आय (National Income)</strong> और <strong>खर्चे (Expenditure/Absorption)</strong> पर फोकस करता है।</p><ul id="4334fe9c-656c-80e7-b262-e027fb099d90" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>मुख्य तर्क:</strong> BoP का घाटा तब होता है जब देश अपनी आय से ज़्यादा खर्च कर रहा होता है।<ul id="4334fe9c-656c-80a1-b513-d8ea28b8bb6b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Formula: <span data-notion-inline-equation="BoP = Y - A" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span> (जहाँ Y = आय, A = अवशोषण/खर्चा)।</li></ul></li></ul><ul id="4334fe9c-656c-8065-b702-d5cb665517e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>समाधान:</strong> घाटा ठीक करने के लिए या तो <strong>आय (Y) बढ़ाओ</strong> या <strong>खर्चा (A) कम करो</strong>।</li></ul><ul id="4334fe9c-656c-803c-bc70-edbd98785301" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>कैसे करें?</strong> गवर्नमेंट टैक्स बढ़ाकर या सब्सिडी हटाकर लोगों का खर्चा कम कर सकती है ताकि वे कम इम्पोर्ट करें।</li></ul><blockquote id="4334fe9c-656c-8006-b8d6-d5948a4c83fd" class="" dir="auto"><strong>सरल भाषा में:</strong> &quot;जितनी कमाई है, उतना ही खर्च करो। अगर जेब से ज़्यादा खर्च कर रहे हो, तो BoP में घाटा आएगा ही।&quot;</blockquote><figure id="4334fe9c-656c-80ec-b674-fda41e2633a9" class="image" data-notion-image="image%2019.png" dir="ltr"><a href="image%2019.png"><img style="width:2720px" src="image%2019.png"/></a></figure><hr id="4334fe9c-656c-8010-8c96-c6768c5cb379" dir="auto"/><h4 id="4334fe9c-656c-8083-be8d-d423ac0d387a" class="" dir="auto">3. मौद्रिक दृष्टिकोण (Monetary Approach)</h4><p id="4334fe9c-656c-8015-ba64-c29723809edb" class="" dir="auto">यह सबसे आधुनिक दृष्टिकोण है। इसका कहना है कि BoP की समस्या असल में एक <strong>मुद्रा (Money)</strong> की समस्या है।</p><ul id="4334fe9c-656c-8073-ab89-da2c9dd4c1f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>मुख्य तर्क:</strong> BoP का घाटा तब होता है जब देश में मुद्रा की आपूर्ति (Money Supply) उसकी मांग से ज़्यादा हो जाती है।</li></ul><ul id="4334fe9c-656c-809e-b1ec-c815dde23190" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>लॉजिक:</strong> जब लोगों के पास ज़रूरत से ज़्यादा पैसा होता है, तो वे उसे विदेशी सामान खरीदने या विदेशों में निवेश करने में लगा देते हैं। इससे पैसा देश से बाहर चला जाता है।</li></ul><ul id="4334fe9c-656c-80f8-9439-ec0dd0a4e116" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>समाधान:</strong> RBI को मुद्रा आपूर्ति (Money Supply) को कंट्रोल करना चाहिए। अगर Money Supply कम होगी, तो लोग कम खर्च करेंगे और BoP अपने आप ठीक हो जाएगा।</li></ul><blockquote id="4334fe9c-656c-8055-bec4-cdde3cd16237" class="" dir="auto"><strong>टीचर की टिप:</strong> इसे ऐसे याद रखो—&quot;<strong>जेब में ज्यादा नोट होंगे, तो खर्चा बाहर ही होगा।</strong>&quot; इसलिए पैसा छापना बंद करो, समस्या खुद ठीक हो जाएगी।</blockquote><figure id="4334fe9c-656c-8053-b35c-cbc09d228a12" class="image" data-notion-image="image%2020.png" dir="ltr"><a href="image%2020.png"><img style="width:2720px" src="image%2020.png"/></a></figure><hr id="4334fe9c-656c-80aa-b19f-fa8016ed025e" dir="auto"/><h3 id="4334fe9c-656c-80e4-9267-dc7d99aea20a" class="" dir="auto">Summary Table for Quick Revision:</h3><table id="4334fe9c-656c-8083-b33a-f1ec85110fef" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4334fe9c-656c-8011-95fd-c97cf22b5889" dir="ltr"><th id="NMB~" class="simple-table-header-color simple-table-header">दृष्टिकोण (Approach)</th><th id="yKB@" class="simple-table-header-color simple-table-header">फोकस किस पर? (Focus)</th><th id="?KbA" class="simple-table-header-color simple-table-header">मुख्य समाधान (Solution)</th></tr></thead><tbody><tr id="4334fe9c-656c-80a0-9721-c4bd21f26a84" dir="ltr"><td id="NMB~" class=""><strong>Elasticity</strong></td><td id="yKB@" class="">विनिमय दर और कीमतें</td><td id="?KbA" class="">Devaluation (अवमूल्यन)</td></tr><tr id="4334fe9c-656c-8072-8891-fccd77495e8c" dir="ltr"><td id="NMB~" class=""><strong>Absorption</strong></td><td id="yKB@" class="">राष्ट्रीय आय और खर्चा</td><td id="?KbA" class="">खर्चा कम करना (Cut Expenditure)</td></tr><tr id="4334fe9c-656c-806b-ad2c-f5c840d892d8" dir="ltr"><td id="NMB~" class=""><strong>Monetary</strong></td><td id="yKB@" class="">मुद्रा आपूर्ति (Money Supply)</td><td id="?KbA" class="">Money Supply को कंट्रोल करना</td></tr></tbody></table><hr id="4334fe9c-656c-802b-a28a-e55a956bcc2b" dir="auto"/><hr id="4334fe9c-656c-80f7-a03e-ea62fc9d3419" dir="auto"/><h3 id="4334fe9c-656c-8010-9a30-e24c57a569c2" class="" dir="auto">🏛️ Unit 4: अंतर्राष्ट्रीय संस्थान (International Institutions)</h3><h4 id="4334fe9c-656c-80b8-8eab-c34cbd61a261" class="" dir="auto">4.1 वैश्विक और क्षेत्रीय वित्तीय ढांचा (Global and Regional Financial Framework)</h4><p id="4334fe9c-656c-80eb-88b2-c5f959718c1f" class="" dir="auto">हम 5 बड़ी संस्थाओं को पढ़ेंगे: <strong>WTO, IMF, World Bank, ADB, और NDB.</strong></p><hr id="4334fe9c-656c-80a0-8db3-e0fdc2f164f9" dir="auto"/><h3 id="4334fe9c-656c-80ee-962c-f2648daf0052" class="" dir="auto">1. विश्व व्यापार संगठन (WTO - World Trade Organization)</h3><ul id="4334fe9c-656c-80d3-aef5-facf536a0b47" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>स्थापना:</strong> 1995 (जेनेवा, स्विट्जरलैंड में)। इससे पहले इसे GATT कहा जाता था।</li></ul><ul id="4334fe9c-656c-800b-8fd9-c959006f4111" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>मुख्य उद्देश्य (Objectives):</strong> दुनिया भर में व्यापार को सुचारू रूप से चलाना और बाधाओं को कम करना।</li></ul><ul id="4334fe9c-656c-8091-a645-f78db8c8e1bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>कार्य (Functions):</strong><ol type="1" id="4334fe9c-656c-806a-9adf-ef2931f2985f" class="numbered-list" start="1" dir="auto"><li>व्यापार नियमों को लागू करना।</li></ol><ol type="1" id="4334fe9c-656c-807c-bbed-dbfd96a2310e" class="numbered-list" start="2" dir="auto"><li>देशों के बीच व्यापार विवादों (Disputes) को सुलझाना।</li></ol><ol type="1" id="4334fe9c-656c-807e-8ed2-e2a9640be6c4" class="numbered-list" start="3" dir="auto"><li>विकासशील देशों को तकनीकी मदद देना।</li></ol></li></ul><ul id="4334fe9c-656c-803c-8873-d4f0b8513cac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>सिद्धांत (Principles):</strong><ul id="4334fe9c-656c-802a-92b3-c9910c055a2b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>MFN (Most Favored Nation):</strong> अगर तुम एक देश को कोई छूट दे रहे हो, तो वह छूट सभी WTO सदस्यों को देनी होगी।</li></ul><ul id="4334fe9c-656c-8041-9f5e-e197179c1689" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>National Treatment:</strong> विदेशी सामान और स्थानीय सामान के साथ एक जैसा व्यवहार होना चाहिए।</li></ul></li></ul><blockquote id="4334fe9c-656c-80b9-82d5-fa8afd3c7ee7" class="" dir="auto"><strong>टीचर की टिप:</strong> WTO को &quot;व्यापार का सुप्रीम कोर्ट&quot; समझो। अगर भारत और अमेरिका के बीच ट्रेड झगड़ा होता है, तो WTO फैसला सुनाएगा।</blockquote><figure id="4334fe9c-656c-806c-9571-dc3fabff4a86" class="image" data-notion-image="image%2021.png" dir="ltr"><a href="image%2021.png"><img style="width:2720px" src="image%2021.png"/></a></figure><hr id="4334fe9c-656c-80a1-9c7d-c8acfee22798" dir="auto"/><h3 id="4334fe9c-656c-8061-be56-cc10ed59cf41" class="" dir="auto">2. अंतर्राष्ट्रीय मुद्रा कोष (IMF - International Monetary Fund)</h3><ul id="4334fe9c-656c-805a-a609-e91d575fa48c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>स्थापना:</strong> 1944 (ब्रेटन वुड्स कॉन्फ्रेंस में)।</li></ul><ul id="4334fe9c-656c-80df-bf5a-caa9fd6ea756" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>मुख्य उद्देश्य:</strong> वैश्विक वित्तीय स्थिरता (Financial Stability) बनाए रखना।</li></ul><ul id="4334fe9c-656c-8096-a211-da954a723b18" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>कार्य (Functions):</strong><ol type="1" id="4334fe9c-656c-80b3-8ac2-ffd3a71ef114" class="numbered-list" start="1" dir="auto"><li>उन देशों को <strong>तुरंत कर्ज (Short-term Loan)</strong> देना जिनका BoP बिगड़ गया हो।</li></ol><ol type="1" id="4334fe9c-656c-8081-b64f-d737b4e5b04f" class="numbered-list" start="2" dir="auto"><li>विनिमय दरों (Exchange Rates) पर नज़र रखना।</li></ol><ol type="1" id="4334fe9c-656c-80fa-a432-faedc6bb9627" class="numbered-list" start="3" dir="auto"><li>सदस्य देशों की इकोनॉमिक पॉलिसी की सलाह देना।</li></ol></li></ul><ul id="4334fe9c-656c-803e-bfb4-e3b3ceadb708" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>भारत के लिए relevance:</strong> जब 1991 में भारत का BoP क्रिसिस हुआ था, तो हमने IMF से कर्ज लिया था और अपनी इकोनॉमी खोली थी।</li></ul><blockquote id="4334fe9c-656c-8000-a4d4-cbb303748345" class="" dir="auto"><strong>सरल भाषा में:</strong> IMF एक &quot;इमरजेंसी डॉक्टर&quot; है। जब देश को पैसों की तुरंत जरूरत होती है, तो वह IMF के पास जाता है।</blockquote><hr id="4334fe9c-656c-803c-9f69-d5ec90764ca4" dir="auto"/><h3 id="4334fe9c-656c-80de-9f1b-dd386ee244ae" class="" dir="auto">3. विश्व बैंक (World Bank)</h3><ul id="4334fe9c-656c-8076-b2f9-dbcd76fe0800" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>स्थापना:</strong> 1944 (IMF के साथ ही)।</li></ul><ul id="4334fe9c-656c-8011-b0c9-fcc7ccc56a6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>मुख्य उद्देश्य:</strong> गरीबी कम करना और लंबे समय तक विकास (Long-term Development) में मदद करना।</li></ul><ul id="4334fe9c-656c-806f-b8f7-fa40fce95333" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>कार्य (Functions):</strong><ol type="1" id="4334fe9c-656c-80f4-b43f-c1f9d00aecd8" class="numbered-list" start="1" dir="auto"><li>विकासशील देशों को <strong>लंबी अवधि का कर्ज (Long-term Loan)</strong> देना।</li></ol><ol type="1" id="4334fe9c-656c-80db-b78e-c1965ff7853b" class="numbered-list" start="2" dir="auto"><li>बुनियादी ढांचा (Infrastructure) जैसे डैम, रोड, स्कूल बनाने में मदद करना।</li></ol><ol type="1" id="4334fe9c-656c-809c-9efe-fefae63d1557" class="numbered-list" start="3" dir="auto"><li>तकनीकी सलाह और रिसर्च प्रदान करना।</li></ol></li></ul><ul id="4334fe9c-656c-8060-87ad-c02d69dcac05" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>अंतर:</strong> IMF &quot;स्थिरता&quot; के लिए है, World Bank &quot;विकास&quot; के लिए है।</li></ul><figure id="4334fe9c-656c-8014-b657-ffa27a445e58" class="image" data-notion-image="image%2022.png" dir="ltr"><a href="image%2022.png"><img style="width:2720px" src="image%2022.png"/></a></figure><hr id="4334fe9c-656c-8026-ad89-f93fd1f461b1" dir="auto"/><h3 id="4334fe9c-656c-80fd-9a16-c706cdc1bd8e" class="" dir="auto">4. एशियाई विकास बैंक (ADB - Asian Development Bank)</h3><ul id="4334fe9c-656c-80f0-a352-de2bbeb7b7f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>स्थापना:</strong> 1966 (मनीला, फिलीपींस)।</li></ul><ul id="4334fe9c-656c-8060-8ee6-c53c8508a5b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>उद्देश्य:</strong> एशिया और प्रशांत क्षेत्र (Asia-Pacific) में गरीबी कम करना और आर्थिक विकास को बढ़ावा देना।</li></ul><ul id="4334fe9c-656c-8041-b42c-d4a41086704c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>कार्य:</strong> एशियाई देशों को इंफ्रास्ट्रक्प्रोजेक्ट्स (जैसे मेट्रो, हाईवे) के लिए कर्ज और ग्रांट देना।</li></ul><ul id="4334fe9c-656c-80ff-8c21-cba2648d407f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>भारत के लिए relevance:</strong> भारत ADB का एक बड़ा सदस्य है और यहाँ कई बड़े प्रोजेक्ट्स ADB की फंडिंग से चल रहे हैं।</li></ul><hr id="4334fe9c-656c-801e-885e-eb7fcaf370a6" dir="auto"/><h3 id="4334fe9c-656c-807b-9128-f8306363675c" class="" dir="auto">5. न्यू डेवलपमेंट बैंक (NDB - New Development Bank)</h3><ul id="4334fe9c-656c-80c3-b2cc-fb33d6ed289c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>स्थापना:</strong> 2015। इसे <strong>BRICS Bank</strong> भी कहा जाता है।</li></ul><ul id="4334fe9c-656c-808f-bf15-c34271625f82" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>सदस्य:</strong> ब्राजील, रूस, भारत, चीन, दक्षिण अफ्रीका (और बाद में अन्य देश जुड़े)।</li></ul><ul id="4334fe9c-656c-8039-a2d6-f36660b8bbe7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>उद्देश्य:</strong> BRICS देशों और अन्य उभरती अर्थव्यवस्थाओं में इंफ्रास्ट्रक्चर और सस्टेनेबल डेवलपमेंट को फाइनेंस करना।</li></ul><ul id="4334fe9c-656c-80d5-94aa-c23d97e30da4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>महत्व:</strong> यह Western dominance (IMF/World Bank) के विकल्प के रूप में बनाया गया था ताकि विकासशील देशों को शर्तों से मुक्त कर्ज मिल सके।</li></ul><ul id="4334fe9c-656c-80d7-9930-fd4456bd126d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>हेडक्वार्टर:</strong> शंघाई, चीन।</li></ul><blockquote id="4334fe9c-656c-8018-ab69-f7ca7ddbda0e" class="" dir="auto"><strong>टीचर की टिप:</strong> NDB को &quot;विकासशील देशों का अपना बैंक&quot; कहकर याद रखो। इसकी सबसे बड़ी खासियत यह है कि यहाँ वोटिंग पावर सबके बीच बराबर होती है, जबकि IMF/World Bank में अमेरिका का दबदबा ज्यादा है।</blockquote><figure id="4334fe9c-656c-8088-8ae0-e08581496d9e" class="image" data-notion-image="image%2023.png" dir="ltr"><a href="image%2023.png"><img style="width:2720px" src="image%2023.png"/></a></figure><hr id="4334fe9c-656c-805b-9def-fc53cccfb632" dir="auto"/><h3 id="4334fe9c-656c-8027-9814-ec578542ef31" class="" dir="auto">🎯 Final Exam Cheat Sheet for Unit 4:</h3><table id="4334fe9c-656c-8072-8015-fa2051a100ee" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4334fe9c-656c-8001-8671-db7a30089ed8" dir="ltr"><th id="UsO&lt;" class="simple-table-header-color simple-table-header">संस्थान (Institution)</th><th id="s`qK" class="simple-table-header-color simple-table-header">मुख्य काम (Main Job)</th><th id="wBmv" class="simple-table-header-color simple-table-header">मुख्यालय (HQ)</th></tr></thead><tbody><tr id="4334fe9c-656c-8085-94c1-febe628536f4" dir="ltr"><td id="UsO&lt;" class=""><strong>WTO</strong></td><td id="s`qK" class="">व्यापार नियम और विवाद सुलझाना</td><td id="wBmv" class="">जेनेवा (स्विट्जरलैंड)</td></tr><tr id="4334fe9c-656c-80bd-bc11-f08a1b0da4c1" dir="ltr"><td id="UsO&lt;" class=""><strong>IMF</strong></td><td id="s`qK" class="">BoP क्रिसिस में तुरंत कर्ज देना</td><td id="wBmv" class="">वाशिंगटन डी.सी. (USA)</td></tr><tr id="4334fe9c-656c-8099-a21c-d1ef4b31f990" dir="ltr"><td id="UsO&lt;" class=""><strong>World Bank</strong></td><td id="s`qK" class="">लंबे समय के विकास प्रोजेक्ट्स के लिए कर्ज</td><td id="wBmv" class="">वाशिंगटन डी.सी. (USA)</td></tr><tr id="4334fe9c-656c-8082-a654-c5f7ba3fbcf4" dir="ltr"><td id="UsO&lt;" class=""><strong>ADB</strong></td><td id="s`qK" class="">एशिया में विकास और गरीबी उन्मूलन</td><td id="wBmv" class="">मनीला (फिलीपींस)</td></tr><tr id="4334fe9c-656c-80be-aeb8-f200d7aa6c95" dir="ltr"><td id="UsO&lt;" class=""><strong>NDB</strong></td><td id="s`qK" class="">BRICS देशों के लिए इंफ्रास्ट्रक्चर फंडिंग</td><td id="wBmv" class="">शंघाई (चीन)</td></tr></tbody></table><hr id="4334fe9c-656c-8086-af2d-c2ffe6679ad9" dir="auto"/></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
