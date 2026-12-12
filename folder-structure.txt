@@ -1,0 +1,28 @@
+MAIN-FOLDER/
+├── index.html
+├── data/
+│   ├── ba.json
+│   └── bsc.json
+├── ba/
+│   ├── economics/
+│   │   ├── MJC-10/
+│   │   │   ├── mjc_10_eco.html
+│   │   │   ├── chart-1.png
+│   │   │   ├── diagram-1.webp
+│   │   │   └── demand-curve.svg
+│   │   ├── MJC-11/
+│   │   │   ├── mjc_11_eco.html
+│   │   │   ├── image-1.png
+│   │   │   └── image-2.png
+│   │   ├── MJC-12/
+│   │   ├── MIC-7/
+│   │   └── MIC-8/
+│   ├── history/
+│   └── political-science/
+└── bsc/
+    ├── mathematics/
+    ├── physics/
+    └── chemistry/
+
+NOTE: Each paper folder contains its HTML file and ALL related images/assets
+      directly inside it. There is no separate images/ subfolder.
